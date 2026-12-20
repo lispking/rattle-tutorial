@@ -43,6 +43,7 @@ Rattle 当前是研究预览版（research preview），不提供维护，也不
 ## 约定与来源
 
 - 教程中的 Rattle 代码使用 `rust` 代码块高亮；AnTT 规格与证明使用 `text` 代码块。
+- Rattle 上游源码仓库：<https://github.com/anthropics/rattle>。教程中的 `rattle/`、`antt/`、`x86-model/` 路径均相对该仓库；本地的源码构建与环境准备步骤见[搭建环境](part1/setup.md#获取-rattle-源码)。
 - 示例和事实主要整理自 Rattle 仓库的 `docs/GUIDE.md`、`docs/REFERENCE.md`、`tests/first_programs/`、`tests/programs/README.md` 等文件。
 - 引自 Rattle 仓库的代码示例版权归 Anthropic PBC 所有，遵循 Apache License 2.0。
 - 本教程仓库以 MIT License 发布。
