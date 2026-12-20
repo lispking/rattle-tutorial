@@ -1,30 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-labelledby="title desc">
-  <title id="title">一次构建中的契约验证流水线</title>
-  <desc id="desc">从源码与契约出发，经 MIR、证明目标、证明构造与 AnTT 检查，最终得到 verdict 或错误反馈。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+  <title id="title">契约验证流水线</title>
+  <desc id="desc">源码与契约经前端生成证明目标，填写证明后由 AnTT 检查，产出 verdict 或错误反馈。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
       <stop offset="100%" stop-color="#131f3a"/>
     </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1d4ed8" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#0ea5e9" stop-opacity=".35"/>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity=".22"/>
     </linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6d28d9" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity=".35"/>
+    <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b21b6" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity=".25"/>
     </linearGradient>
-    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b45309" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity=".35"/>
+    <linearGradient id="card3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#92400e" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity=".25"/>
     </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#047857" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity=".35"/>
-    </linearGradient>
-    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f766e" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity=".35"/>
+    <linearGradient id="card4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065f46" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity=".25"/>
     </linearGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
@@ -36,115 +32,103 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
-      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
-      .card-title { font: 700 16px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .card-text { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #cbd5e1; }
-      .code { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .step { font: 700 11px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
+      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 11px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .num { font: 800 14px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
     </style>
   </defs>
 
-  <rect width="1080" height="470" rx="18" fill="url(#bg)"/>
-  <text class="sans" x="36" y="42" font-size="21" font-weight="800" fill="#f8fafc">一次构建发生了什么：契约验证流水线</text>
-  <text class="sans" x="36" y="66" font-size="13" fill="#94a3b8">写契约 → 生成目标 → 填证明 → AnTT 检查 → 可执行文件 / 错误反馈</text>
+  <rect width="1080" height="420" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">契约验证流水线</text>
+  <text class="sub" x="36" y="63">写契约 → 生成目标 → 填证明 → AnTT 检查 → verdict 或错误反馈</text>
 
-  <!-- specs side box -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="102" width="150" height="92" rx="12" fill="#172554" fill-opacity=".85" stroke="#60a5fa" stroke-opacity=".5"/>
-    <text class="card-title" x="52" y="128" font-size="14">specs/ 数学词汇</text>
-    <text class="code" x="52" y="150">larger x y =</text>
-    <text class="code" x="52" y="168">  cond (ltb x y) y x</text>
-    <text class="card-text" x="52" y="186" font-size="11">不参与运行时执行</text>
+  <!-- Node 1 -->
+  <g transform="translate(30, 112)" filter="url(#shadow)">
+    <rect width="172" height="142" rx="14" fill="url(#card)" stroke="#60a5fa" stroke-opacity=".55"/>
+    <circle cx="22" cy="22" r="12" fill="#bfdbfe"/><text class="num" x="17" y="27">1</text>
+    <text class="h" x="42" y="27">源码 + 契约</text>
+    <text class="mono" x="16" y="60">#[total]</text>
+    <text class="mono" x="16" y="80">fn max(..) -&gt; u8</text>
+    <text class="mono" x="16" y="100">ensures {</text>
+    <text class="mono" x="16" y="118">  result ≡ ... }</text>
   </g>
-  <path d="M 186 148 H 212" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 204 183 H 238" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Step 1 -->
-  <g transform="translate(216, 96)" filter="url(#shadow)">
-    <rect width="164" height="164" rx="14" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
-    <circle cx="22" cy="22" r="13" fill="#bfdbfe"/>
-    <text class="step" x="17" y="26">1</text>
-    <text class="card-title" x="44" y="27" font-size="15">源码 + 契约</text>
-    <text class="code" x="18" y="58">#[total]</text>
-    <text class="code" x="18" y="77">fn max(x, y) -&gt; u8</text>
-    <text class="code" x="18" y="96">  ensures { result ≡</text>
-    <text class="code" x="18" y="113">    specs.larger x y }</text>
-    <text class="code" x="18" y="132">{ if x &lt; y { y } else { x } }</text>
-    <text class="card-text" x="18" y="152" font-size="11">契约是命题，不是运行时断言</text>
+  <!-- Node 2 -->
+  <g transform="translate(242, 112)" filter="url(#shadow)">
+    <rect width="168" height="142" rx="14" fill="url(#card2)" stroke="#c084fc" stroke-opacity=".55"/>
+    <circle cx="22" cy="22" r="12" fill="#e9d5ff"/><text class="num" x="17" y="27">2</text>
+    <text class="h" x="42" y="27">前端 → MIR</text>
+    <text class="t" x="16" y="62">解析 / 类型检查</text>
+    <text class="t" x="16" y="84">契约 → 证明义务</text>
+    <text class="small" x="16" y="114">前端被信任</text>
   </g>
-  <path d="M 380 178 H 406" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 412 183 H 446" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Step 2 -->
-  <g transform="translate(410, 96)" filter="url(#shadow)">
-    <rect width="150" height="164" rx="14" fill="url(#violet)" stroke="#c084fc" stroke-opacity=".55"/>
-    <circle cx="22" cy="22" r="13" fill="#e9d5ff"/>
-    <text class="step" x="17" y="26">2</text>
-    <text class="card-title" x="44" y="27" font-size="15">前端与 MIR</text>
-    <text class="card-text" x="16" y="58">解析、宏、名称解析、</text>
-    <text class="card-text" x="16" y="77">类型检查与方言脱糖</text>
-    <text class="card-text" x="16" y="96">把契约提升为 MIR 上</text>
-    <text class="card-text" x="16" y="115">的证明义务</text>
-    <rect x="16" y="132" width="118" height="22" rx="11" fill="#4c1d95" fill-opacity=".8"/>
-    <text class="sans" x="28" y="147" font-size="11" fill="#e9d5ff">前端当前被信任</text>
+  <!-- Node 3 -->
+  <g transform="translate(450, 112)" filter="url(#shadow)">
+    <rect width="190" height="142" rx="14" fill="url(#card3)" stroke="#fbbf24" stroke-opacity=".6"/>
+    <circle cx="22" cy="22" r="12" fill="#fde68a"/><text class="num" x="17" y="27">3</text>
+    <text class="h" x="42" y="27">证明目标</text>
+    <text class="mono" x="16" y="62" fill="#fde68a">needs.max-needs</text>
+    <text class="t" x="16" y="88">字段 = 待证事实</text>
+    <text class="small" x="16" y="114">自动 + 契约目标</text>
   </g>
-  <path d="M 560 178 H 586" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 642 183 H 676" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Step 3 -->
-  <g transform="translate(590, 96)" filter="url(#shadow)">
-    <rect width="172" height="164" rx="14" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".6"/>
-    <circle cx="22" cy="22" r="13" fill="#fde68a"/>
-    <text class="step" x="17" y="26">3</text>
-    <text class="card-title" x="44" y="27" font-size="15">证明目标</text>
-    <text class="card-text" x="16" y="56">自动生成：</text>
-    <text class="card-text" x="16" y="74"> · 内存安全 / 借用安全</text>
-    <text class="card-text" x="16" y="92"> · 算术 / 下标 / panic 义务</text>
-    <text class="card-text" x="16" y="110">契约目标记录：</text>
-    <text class="code" x="16" y="131">needs.max-needs</text>
-    <text class="card-text" x="16" y="150" font-size="11">每个字段 = 一个待证事实</text>
+  <!-- Node 4 -->
+  <g transform="translate(680, 112)" filter="url(#shadow)">
+    <rect width="164" height="142" rx="14" fill="url(#card4)" stroke="#34d399" stroke-opacity=".55"/>
+    <circle cx="22" cy="22" r="12" fill="#a7f3d0"/><text class="num" x="17" y="27">4</text>
+    <text class="h" x="42" y="27">证明</text>
+    <text class="mono" x="16" y="62" fill="#bbf7d0">proofs/</text>
+    <text class="t" x="16" y="88">record · known</text>
+    <text class="t" x="16" y="108">tactic</text>
   </g>
-  <path d="M 762 178 H 788" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 846 183 H 880" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Step 4 -->
-  <g transform="translate(792, 96)" filter="url(#shadow)">
-    <rect width="116" height="164" rx="14" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
-    <circle cx="22" cy="22" r="13" fill="#a7f3d0"/>
-    <text class="step" x="17" y="26">4</text>
-    <text class="card-title" x="42" y="27" font-size="15">证明</text>
-    <text class="code" x="14" y="57">record {</text>
-    <text class="code" x="14" y="75"> returns =</text>
-    <text class="code" x="14" y="93">  λ known.</text>
-    <text class="code" x="14" y="111">   elim ...</text>
-    <text class="code" x="14" y="129">   [grind_qf</text>
-    <text class="code" x="14" y="147">   |grind_qf] }</text>
-  </g>
-  <path d="M 908 178 H 928" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Step 5 -->
-  <g transform="translate(932, 96)" filter="url(#shadow)">
-    <rect width="116" height="164" rx="14" fill="url(#teal)" stroke="#5eead4" stroke-opacity=".55"/>
-    <circle cx="22" cy="22" r="13" fill="#99f6e4"/>
-    <text class="step" x="17" y="26">5</text>
-    <text class="card-title" x="42" y="27" font-size="15">检查</text>
-    <text class="card-text" x="14" y="57">AnTT 检查</text>
-    <text class="card-text" x="14" y="75">证明项类型</text>
-    <text class="card-text" x="14" y="93">通过后产出</text>
-    <text class="code" x="14" y="115" fill="#99f6e4">verdict</text>
-    <text class="card-text" x="14" y="135" font-size="11">失败则返回</text>
-    <text class="card-text" x="14" y="152" font-size="11">非零退出码</text>
+  <!-- Node 5 -->
+  <g transform="translate(884, 112)" filter="url(#shadow)">
+    <rect width="166" height="142" rx="14" fill="url(#card)" stroke="#5eead4" stroke-opacity=".55"/>
+    <circle cx="22" cy="22" r="12" fill="#99f6e4"/><text class="num" x="17" y="27">5</text>
+    <text class="h" x="42" y="27">AnTT 检查</text>
+    <text class="mono" x="16" y="62" fill="#99f6e4">verdict</text>
+    <text class="t" x="16" y="88">通过 → 可执行文件</text>
+    <text class="small" x="16" y="114">失败 → 非零退出码</text>
   </g>
 
-  <!-- Feedback loop -->
-  <path d="M 990 260 V 316 H 556 V 292" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrowWarn)"/>
-  <rect x="596" y="308" width="310" height="40" rx="12" fill="#3a2505" fill-opacity=".9" stroke="#f59e0b" stroke-opacity=".55"/>
-  <text class="sans" x="614" y="326" font-size="12.5" fill="#fde68a">反馈循环：构建打印 missing goal / 目标类型</text>
-  <text class="sans" x="614" y="342" font-size="11.5" fill="#fcd34d">补契约、补不变量、用 ? 探测，再重新构建</text>
-
-  <!-- Bottom result strip -->
-  <g transform="translate(36, 342)">
-    <rect width="900" height="86" rx="14" fill="#0f172a" fill-opacity=".75" stroke="#38bdf8" stroke-opacity=".28"/>
-    <text class="sans" x="20" y="28" font-size="13" font-weight="700" fill="#e2e8f0">读图要点</text>
-    <text class="card-text" x="20" y="50">① 契约写的是数学命题，由「证明目标」桥接到代码；② 证明是目标记录类型的值；</text>
-    <text class="card-text" x="20" y="70">③ AnTT 检查通过后才有 verdict；④ 失败时看退出码与 missing goal，而不是看旧产物是否存在。</text>
+  <!-- specs chip -->
+  <g transform="translate(30, 286)" filter="url(#shadow)">
+    <rect width="172" height="44" rx="11" fill="#172554" stroke="#60a5fa" stroke-opacity=".45"/>
+    <text class="h" x="14" y="20" font-size="13">specs/ 数学词汇</text>
+    <text class="small" x="14" y="36">larger x y = ...</text>
   </g>
-  <text class="sans" x="36" y="450" font-size="11" fill="#64748b">对应章节：第一个契约与证明 · 证明写作 · 公理与可信基础</text>
+  <path d="M 116 284 V 256" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- feedback loop -->
+  <path d="M 967 254 V 352 H 545 V 256" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#arrowWarn)"/>
+  <rect x="590" y="334" width="280" height="36" rx="10" fill="#3a2505" fill-opacity=".92" stroke="#f59e0b" stroke-opacity=".45"/>
+  <text class="small" x="606" y="357" fill="#fde68a">反馈：missing goal / ? → 改契约或证明</text>
+
+  <!-- animated flow dots between stages -->
+  <circle r="6" fill="#dbeafe">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 204,183 H 238" keyPoints="0;0;1;1" keyTimes="0;0.02;0.2;1"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.18;0.22;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="6" fill="#e9d5ff">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 412,183 H 446" keyPoints="0;0;1;1" keyTimes="0;0.27;0.45;1"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.26;0.28;0.44;0.47;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="6" fill="#fde68a">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 642,183 H 676" keyPoints="0;0;1;1" keyTimes="0;0.52;0.7;1"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.51;0.53;0.69;0.72;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="6" fill="#bbf7d0">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 846,183 H 880" keyPoints="0;0;1;1" keyTimes="0;0.77;0.95;1"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.76;0.78;0.94;0.97;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
 </svg>

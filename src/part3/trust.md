@@ -35,7 +35,7 @@ rattle_library(name = "shapes", axioms = ["Prim.Axiom.lem", "Prim.Axiom.ac"])
 
 <figure class="diagram">
   <img src="../images/trust-base.svg" alt="可信计算基分层图：源码经可信前端到 MIR，程序逻辑与后端证明由 AnTT 检查，AnTT 实现与自举链、x86/Linux 模型与真实硬件环境分别构成信任层">
-  <figcaption>图 3-2：TCB 分层图。左侧是从源码到真实机器的链条；绿色表示被形式化证明覆盖，琥珀色表示仍需信任、公理或现实假设。</figcaption>
+  <figcaption>图 3-2：TCB 分层图。从上到下是从源码到真实机器的链条；绿色表示被形式化证明覆盖，琥珀色表示仍需信任、公理或现实假设，动画光点沿链条下沉。</figcaption>
 </figure>
 
 读图时从**中间向上的绿色链条**和**上下两端的琥珀色层**对照着看：Rattle 把「程序满足契约」这件事情形式化证明到底，但**证明检查器自身的实现**、**可信前端**以及**形式模型与真实硬件的对应**仍然是信任假设。这也解释了为什么公理、FFI 和 `--unproved` 会改变结论的强度。

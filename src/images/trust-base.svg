@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
-  <title id="title">Rattle 可信计算基（TCB）分层图</title>
-  <desc id="desc">从源码经可信前端到 MIR、证明检查、后端与 x86/Linux 模型，再到真实硬件与运行环境；绿色表示已形式化验证覆盖，琥珀色表示仍需信任或假设。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+  <title id="title">可信计算基（TCB）分层</title>
+  <desc id="desc">从源码到真实运行环境的分层信任链：绿色表示已形式化证明覆盖，琥珀色表示仍需信任或现实假设。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
       <stop offset="100%" stop-color="#12213a"/>
     </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity=".65"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity=".32"/>
+    </linearGradient>
     <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#065f46" stop-opacity=".62"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity=".34"/>
+      <stop offset="0%" stop-color="#065f46" stop-opacity=".65"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity=".32"/>
     </linearGradient>
     <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#92400e" stop-opacity=".62"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity=".34"/>
+      <stop offset="0%" stop-color="#92400e" stop-opacity=".65"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity=".32"/>
     </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1e3a8a" stop-opacity=".62"/>
-      <stop offset="100%" stop-color="#60a5fa" stop-opacity=".34"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
     </marker>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
@@ -27,108 +27,81 @@
     <style>
       .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
       .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .h { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
       .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .tag { font: 700 11px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
+      .tag { font: 700 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fef3c7; }
     </style>
   </defs>
 
-  <rect width="1080" height="640" rx="18" fill="url(#bg)"/>
-  <text class="title" x="36" y="42">验证结论相信了什么：可信计算基（TCB）</text>
-  <text class="sub" x="36" y="66">绿色 = 被形式化证明覆盖的链条；琥珀色 = 仍需信任、公理或现实假设的部分。</text>
+  <rect width="1080" height="560" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">可信计算基：验证结论相信了什么</text>
+  <text class="sub" x="36" y="63">绿色 = 已证明链条　·　琥珀色 = 仍需信任 / 假设</text>
 
-  <!-- Legend -->
-  <g transform="translate(760, 22)">
-    <rect x="0" y="0" width="13" height="13" rx="3" fill="#10b981"/>
-    <text class="small" x="20" y="11">已证明</text>
-    <rect x="88" y="0" width="13" height="13" rx="3" fill="#f59e0b"/>
-    <text class="small" x="108" y="11">信任 / 假设</text>
-    <rect x="196" y="0" width="13" height="13" rx="3" fill="#60a5fa"/>
-    <text class="small" x="216" y="11">输入 / 产物</text>
+  <!-- legend -->
+  <rect x="800" y="24" width="13" height="13" rx="3" fill="#34d399"/>
+  <rect x="896" y="24" width="13" height="13" rx="3" fill="#fbbf24"/>
+
+  <!-- Rows -->
+  <g transform="translate(180, 88)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">源码 + 契约 + proofs</text>
+    <text class="t" x="20" y="41">你的输入：src / specs / proofs</text>
+  </g>
+  <path d="M 490 140 V 154" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g transform="translate(180, 158)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">前端（解析 / 宏 / 类型检查 / MIR）</text>
+    <text class="t" x="20" y="41">翻译正确性被信任</text>
+  </g>
+  <text class="tag" x="818" y="189">TCB ① 可信</text>
+  <path d="M 490 210 V 224" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g transform="translate(180, 228)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">程序逻辑 + 证明生成 + 后端证明</text>
+    <text class="t" x="20" y="41">契约 → MIR 命题 → 目标机器模型</text>
+  </g>
+  <text class="tag" x="818" y="259" fill="#a7f3d0">已证明</text>
+  <path d="M 490 280 V 294" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g transform="translate(180, 298)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">AnTT 检查器 + 自举链</text>
+    <text class="t" x="20" y="41">Rust 实现与初始编译器未验证</text>
+  </g>
+  <text class="tag" x="818" y="329">TCB ② 实现</text>
+  <path d="M 490 350 V 364" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g transform="translate(180, 368)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">x86-64 + Linux 形式化模型</text>
+    <text class="t" x="20" y="41">指令语义 / 内存模型 / 系统调用</text>
+  </g>
+  <text class="tag" x="818" y="399" fill="#a7f3d0">证明终点</text>
+  <path d="M 490 420 V 434" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <g transform="translate(180, 438)" filter="url(#shadow)">
+    <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
+    <text class="h" x="20" y="22">真实 CPU / 内核 / 运行环境</text>
+    <text class="t" x="20" y="41">模型对应经测试而非证明</text>
+  </g>
+  <text class="tag" x="818" y="469">TCB ③ 现实假设</text>
+
+  <!-- Extra trust chips -->
+  <g transform="translate(180, 512)">
+    <rect width="150" height="30" rx="15" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".5"/>
+    <text class="small" x="75" y="20" text-anchor="middle" fill="#fde68a">公理 / FFI</text>
+    <rect x="166" width="170" height="30" rx="15" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".5"/>
+    <text class="small" x="251" y="20" text-anchor="middle" fill="#fde68a">--unproved 无保证</text>
+    <rect x="352" width="160" height="30" rx="15" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".5"/>
+    <text class="small" x="432" y="20" text-anchor="middle" fill="#fde68a">构建缓存 / 脚本</text>
   </g>
 
-  <!-- Left main chain -->
-  <g transform="translate(36, 92)" filter="url(#shadow)">
-    <rect width="680" height="58" rx="12" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".5"/>
-    <text class="h" x="20" y="25">Rattle 源码 + 契约 + 证明文件</text>
-    <text class="t" x="20" y="45">函数契约、specs/、proofs/、测试与标记</text>
-    <text class="small" x="560" y="34">你将提供的输入</text>
-  </g>
-  <path d="M 376 150 V 174" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <g transform="translate(36, 178)" filter="url(#shadow)">
-    <rect width="680" height="64" rx="12" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="25">前端：解析 / 宏 / 名称解析 / 类型检查 / 方言脱糖</text>
-    <text class="t" x="20" y="46">把源码与契约翻译为 MIR 与证明目标；前端本身已证明内存安全，但翻译正确性被信任</text>
-    <text class="small" x="548" y="25">TCB ①：前端可信</text>
-  </g>
-  <path d="M 376 242 V 266" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <g transform="translate(36, 270)" filter="url(#shadow)">
-    <rect width="680" height="64" rx="12" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
-    <text class="h" x="20" y="25">Rattle 程序逻辑 + 证明生成 + 后端语义保持</text>
-    <text class="t" x="20" y="46">契约被提升为 MIR 命题；证明由 AnTT 检查；后端证明把 MIR 语义保持到目标机器模型</text>
-    <text class="small" x="518" y="25">由编译器检查的证明链</text>
-  </g>
-  <path d="M 376 334 V 358" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <g transform="translate(36, 362)" filter="url(#shadow)">
-    <rect width="680" height="70" rx="12" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="25">AnTT 证明检查器与自举链</text>
-    <text class="t" x="20" y="45">生产实现的 AnTT 由 Rust 编写且未验证；初始编译器、自举环境与构建脚本需要信任</text>
-    <text class="t" x="20" y="62">最终 rattle 静态链接 AnTT/musl，可执行文件本身未被验证；可用 AnTT 独立复查后端</text>
-    <text class="small" x="540" y="25">TCB ②：检查器实现</text>
-  </g>
-  <path d="M 376 432 V 456" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <g transform="translate(36, 460)" filter="url(#shadow)">
-    <rect width="680" height="60" rx="12" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
-    <text class="h" x="20" y="25">x86-64 处理器 + Linux 进程形式化模型</text>
-    <text class="t" x="20" y="46">证明的终点：指令语义、TSO 内存模型、系统调用语义</text>
-  </g>
-  <path d="M 376 520 V 544" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-
-  <g transform="translate(36, 548)" filter="url(#shadow)">
-    <rect width="680" height="60" rx="12" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="25">真实 CPU、Linux 内核与运行环境</text>
-    <text class="t" x="20" y="46">模型与现实对应经测试而非证明；假设无硬件/内核 bug、无调试器、/proc 不被篡改</text>
-    <text class="small" x="530" y="25">TCB ③：现实假设</text>
-  </g>
-
-  <!-- Side boxes -->
-  <g transform="translate(752, 124)" filter="url(#shadow)">
-    <rect width="292" height="150" rx="14" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".5"/>
-    <text class="h" x="18" y="28">左侧额外信任项</text>
-    <text class="t" x="18" y="52">· 公理（如 lem / ac）：显式列出</text>
-    <text class="t" x="18" y="72">  并写入 NAME.verdict.axioms</text>
-    <text class="t" x="18" y="94">· FFI 外部函数契约作为公理</text>
-    <text class="t" x="18" y="114">· 内联汇编逐条按契约验证</text>
-    <text class="t" x="18" y="134">· tools/tests 脚本与构建缓存</text>
-  </g>
-  <g transform="translate(752, 298)" filter="url(#shadow)">
-    <rect width="292" height="166" rx="14" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".45"/>
-    <text class="h" x="18" y="28">如何正确陈述结论</text>
-    <text class="t" x="18" y="52">在「版本 + 选项 + 公理 +</text>
-    <text class="t" x="18" y="70">无 FFI/未证明依赖」下：</text>
-    <text class="mono" x="18" y="94" fill="#bfdbfe">f 满足契约 C</text>
-    <text class="t" x="18" y="116">结论传递到 x86/Linux 模型；</text>
-    <text class="t" x="18" y="134">模型与真实环境的对应是</text>
-    <text class="t" x="18" y="152">测试而非证明。</text>
-  </g>
-  <g transform="translate(752, 486)" filter="url(#shadow)">
-    <rect width="292" height="122" rx="14" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
-    <text class="h" x="18" y="28">不保证什么</text>
-    <text class="t" x="18" y="52">· 没有契约的函数：只保证安全</text>
-    <text class="t" x="18" y="72">· --unproved / proved=False：</text>
-    <text class="t" x="18" y="90">  连安全也不保证</text>
-    <text class="t" x="18" y="110">· 栈/堆/表/类型布局仍可能中止</text>
-  </g>
-
-  <!-- side connectors -->
-  <path d="M 716 402 H 752" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
-  <path d="M 716 214 H 752" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
-
-  <text class="small" x="36" y="628">图对应：trust.md 的可信计算基逐层拆解 · 威胁模型 · 自举与复查</text>
+  <!-- animated trust-chain pulse -->
+  <circle r="6" fill="#a7f3d0" filter="url(#shadow)">
+    <animateMotion dur="4.5s" repeatCount="indefinite" calcMode="linear" path="M 490,140 V 490"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
 </svg>

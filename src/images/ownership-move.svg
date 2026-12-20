@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
-  <title id="title">值从 a 移动到 b：动画演示</title>
-  <desc id="desc">一个值最初位于变量 a，赋值给 b 后所有权转移，a 不再可用；除非类型是 Copy。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="380" viewBox="0 0 1080 380" role="img" aria-labelledby="title desc">
+  <title id="title">所有权移动：a → b（动画）</title>
+  <desc id="desc">值 V 从变量 a 移动到变量 b；移动后 a 失效，b 成为唯一所有者；Copy 类型则复制。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
       <stop offset="100%" stop-color="#16213e"/>
     </linearGradient>
     <linearGradient id="boxA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1d4ed8" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#0ea5e9" stop-opacity=".3"/>
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity=".3"/>
     </linearGradient>
     <linearGradient id="boxB" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#065f46" stop-opacity=".55"/>
+      <stop offset="0%" stop-color="#065f46" stop-opacity=".6"/>
       <stop offset="100%" stop-color="#34d399" stop-opacity=".3"/>
     </linearGradient>
     <linearGradient id="token" x1="0" y1="0" x2="1" y2="1">
@@ -31,73 +31,66 @@
       .t { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
       .mono { font: 13px "JetBrains Mono", Menlo, Consolas, monospace; fill: #f5f3ff; }
       .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .status { font: 700 14px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fef3c7; }
       .no { font: 700 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
-      .ok { font: 700 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
     </style>
   </defs>
 
-  <rect width="1080" height="440" rx="18" fill="url(#bg)"/>
-  <text class="title" x="36" y="42">所有权移动（动画）：a 的值交给 b</text>
-  <text class="sub" x="36" y="66">播放循环：值从 a 移到 b → a 失效 → b 成为唯一所有者 → 回到初始状态</text>
+  <rect width="1080" height="380" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">所有权移动（动画）：a → b</text>
+  <text class="sub" x="36" y="63">非 Copy 类型赋值会转移所有权；旧变量随即失效</text>
 
   <!-- a box -->
-  <g transform="translate(140, 112)" filter="url(#shadow)">
-    <rect width="230" height="112" rx="16" fill="url(#boxA)" stroke="#60a5fa" stroke-opacity=".6"/>
-    <text class="h" x="20" y="32">变量 a</text>
-    <text class="mono" x="20" y="54" fill="#bfdbfe">let a = Value;</text>
-    <text class="small" x="20" y="94">初始：a 拥有 V</text>
+  <g transform="translate(150, 112)" filter="url(#shadow)">
+    <rect width="240" height="120" rx="16" fill="url(#boxA)" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text class="h" x="20" y="34">a</text>
+    <text class="t" x="20" y="56">所有者</text>
+    <text class="small" x="20" y="104">初始：持有 V</text>
   </g>
-  <!-- a invalid overlay -->
-  <g transform="translate(140, 112)" opacity="0">
-    <rect width="230" height="112" rx="16" fill="#3b0a24" fill-opacity=".88" stroke="#f87171" stroke-opacity=".8"/>
-    <text class="no" x="115" y="46" text-anchor="middle">a 已失效</text>
-    <text class="small" x="115" y="70" text-anchor="middle" fill="#fecdd3">use after move</text>
-    <text class="small" x="115" y="92" text-anchor="middle" fill="#fecdd3">不能再读、写或再次移动</text>
-    <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;0.16;0.36;0.42;0.9;1" dur="6s" repeatCount="indefinite"/>
+  <g transform="translate(150, 112)" opacity="0">
+    <rect width="240" height="120" rx="16" fill="#3b0a24" fill-opacity=".9" stroke="#f87171" stroke-opacity=".85"/>
+    <text class="h" x="20" y="34">a</text>
+    <text class="no" x="20" y="62">已失效 ✗</text>
+    <text class="small" x="20" y="86" fill="#fecdd3">use after move</text>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.4;0.44;0.9;1" dur="6s" repeatCount="indefinite"/>
   </g>
 
   <!-- b box -->
   <g transform="translate(690, 112)" filter="url(#shadow)">
-    <rect width="230" height="112" rx="16" fill="url(#boxB)" stroke="#34d399" stroke-opacity=".6"/>
-    <text class="h" x="20" y="32">变量 b</text>
-    <text class="mono" x="20" y="54" fill="#bbf7d0">let b = a; // 移动</text>
-    <text class="small" x="20" y="94">之后：b 拥有 V</text>
+    <rect width="240" height="120" rx="16" fill="url(#boxB)" stroke="#34d399" stroke-opacity=".6"/>
+    <text class="h" x="20" y="34">b</text>
+    <text class="t" x="20" y="56">新所有者</text>
+    <text class="small" x="20" y="104">接收 V</text>
   </g>
 
-  <!-- arrow -->
-  <path d="M 382 168 H 676" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-  <text class="small" x="529" y="156" text-anchor="middle">所有权转移（不是复制）</text>
+  <!-- move arrow -->
+  <path d="M 396 172 H 684" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <text class="t" x="540" y="160" text-anchor="middle">move（不复制）</text>
 
   <!-- moving token -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="205,168;205,168;736,168;736,168;205,168" keyTimes="0;0.14;0.38;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.25 .1 .25 1;0 0 1 1;0 0 1 1"/>
-    <rect width="100" height="46" rx="12" fill="url(#token)" filter="url(#shadow)"/>
-    <text class="mono" x="50" y="29" text-anchor="middle" fill="#111827" font-weight="700">值 V</text>
+    <animateTransform attributeName="transform" type="translate" values="210,158;210,158;740,158;740,158;210,158" keyTimes="0;0.14;0.4;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.25 .1 .25 1;0 0 1 1;0 0 1 1"/>
+    <rect width="120" height="46" rx="12" fill="url(#token)" filter="url(#shadow)"/>
+    <text class="mono" x="60" y="29" text-anchor="middle" fill="#111827" font-weight="700">值 V</text>
   </g>
 
-  <!-- status strip -->
-  <g transform="translate(36, 266)">
-    <rect width="1008" height="58" rx="14" fill="#0f172a" fill-opacity=".82" stroke="#38bdf8" stroke-opacity=".25"/>
-    <text class="status" x="24" y="36" text-anchor="start" opacity="1">
-      ① 初始：a 是唯一所有者，值 V 在 a 中；b 尚未存在。
-      <animate attributeName="opacity" values="1;1;0;0;0;1" keyTimes="0;0.1;0.16;0.9;0.97;1" dur="6s" repeatCount="indefinite"/>
-    </text>
-    <text class="status" x="24" y="36" text-anchor="start" opacity="0">
-      ② 执行 b = a：V 从 a 移动到 b；a 被标记为失效。
-      <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.14;0.18;0.35;0.4;0.95;1" dur="6s" repeatCount="indefinite"/>
-    </text>
-    <text class="status" x="24" y="36" text-anchor="start" opacity="0">
-      ③ 之后只能通过 b 使用 V；再次使用 a 会被借用检查器拒绝。
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.44;0.9;0.96;1" dur="6s" repeatCount="indefinite"/>
-    </text>
+  <!-- compact step pills -->
+  <g transform="translate(150, 286)">
+    <rect width="150" height="34" rx="17" fill="#1e3a8a" stroke="#60a5fa" stroke-opacity=".55"/>
+    <text class="t" x="75" y="22" text-anchor="middle">① a 拥有 V</text>
+    <animate attributeName="opacity" values="1;1;.25;.25;1" keyTimes="0;0.14;0.2;0.9;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <path d="M 308 303 H 342" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(350, 286)">
+    <rect width="190" height="34" rx="17" fill="#5b21b6" stroke="#c084fc" stroke-opacity=".55"/>
+    <text class="t" x="95" y="22" text-anchor="middle">② 赋值 b = a</text>
+    <animate attributeName="opacity" values=".25;1;1;.25;.25" keyTimes="0;0.14;0.38;0.46;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <path d="M 548 303 H 582" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g transform="translate(590, 286)">
+    <rect width="240" height="34" rx="17" fill="#065f46" stroke="#34d399" stroke-opacity=".55"/>
+    <text class="t" x="120" y="22" text-anchor="middle">③ b 拥有 V；a 失效</text>
+    <animate attributeName="opacity" values=".25;.25;1;1;.25" keyTimes="0;0.4;0.46;0.9;1" dur="6s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Copy note -->
-  <g transform="translate(36, 344)">
-    <rect width="1008" height="64" rx="12" fill="#172554" fill-opacity=".7" stroke="#60a5fa" stroke-opacity=".3"/>
-    <text class="t" x="20" y="26">例外：如果类型是 Copy，赋值会复制而不是移动 —— a 和 b 同时有效，各自持有独立的值。</text>
-    <text class="small" x="20" y="48">契约视角：对 &amp;mut 参数的修改用 x.old → x.new 描述；移动与借用安全由编译器验证，不进入功能契约。</text>
-  </g>
-  <text class="small" x="36" y="428">动画为概念演示，用来说明所有权语义，不代表真实编译步骤。</text>
+  <text class="small" x="36" y="354">例外：Copy 类型会复制而不是移动 —— a 与 b 同时有效（见图 2-3）。</text>
 </svg>

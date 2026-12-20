@@ -4,7 +4,7 @@
 
 <figure class="diagram">
   <img src="../images/verification-pipeline.svg" alt="契约验证流水线：源码与契约经前端与 MIR 生成证明目标，填证明后由 AnTT 检查，通过产出 verdict，失败反馈 missing goal">
-  <figcaption>图 1-1：一次构建中的契约验证流水线。先看最下方的「读图要点」，再按 1→5 的顺序读图。</figcaption>
+  <figcaption>图 1-1：一次构建中的契约验证流水线。按 1→5 看主流程，虚线是 missing goal 的反馈循环，蓝色小点是流动动画。</figcaption>
 </figure>
 
 读图时抓住三个关系：

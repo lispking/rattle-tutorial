@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
-  <title id="title">线性类型、Drop 与 Copy 的离开作用域行为（动画高亮）</title>
-  <desc id="desc">三类类型对比：线性值必须恰好消耗一次；Drop 值离开作用域自动丢弃；Copy 值可以自由复制。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" role="img" aria-labelledby="title desc">
+  <title id="title">线性类型、Drop 与 Copy（动画对比）</title>
+  <desc id="desc">动画依次高亮线性、Drop、Copy 三类类型：线性必须消耗一次；Drop 离开作用域自动丢弃；Copy 可以自由复制。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
       <stop offset="100%" stop-color="#131f3a"/>
     </linearGradient>
     <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7f1d1d" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f87171" stop-opacity=".28"/>
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity=".52"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity=".24"/>
     </linearGradient>
     <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#92400e" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity=".28"/>
+      <stop offset="0%" stop-color="#92400e" stop-opacity=".52"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity=".24"/>
     </linearGradient>
     <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#065f46" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity=".28"/>
+      <stop offset="0%" stop-color="#065f46" stop-opacity=".52"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity=".24"/>
     </linearGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"/>
@@ -32,108 +32,103 @@
       .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
       .h { font: 700 16px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
       .t { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .mono { font: 13px "JetBrains Mono", Menlo, Consolas, monospace; fill: #e0f2fe; }
       .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .badge { font: 700 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
       .ok { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
       .no { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
     </style>
   </defs>
 
-  <rect width="1080" height="500" rx="18" fill="url(#bg)"/>
-  <text class="title" x="36" y="42">三类类型：值离开作用域时会发生什么？</text>
-  <text class="sub" x="36" y="66">普通 Rattle 默认「线性」；Rust 方言里模块声明的类型默认具有隐式 Drop 行为。</text>
+  <rect width="1080" height="430" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">三类类型：离开作用域时发生什么？</text>
+  <text class="sub" x="36" y="63">普通 Rattle 默认线性；动画依次高亮三类行为</text>
 
-  <!-- Card 1 Linear -->
+  <!-- Linear -->
   <g transform="translate(34, 96)" filter="url(#shadow)">
-    <rect width="326" height="326" rx="16" fill="url(#red)" stroke="#f87171" stroke-opacity=".45"/>
+    <rect width="326" height="276" rx="16" fill="url(#red)" stroke="#f87171" stroke-opacity=".45"/>
     <text class="h" x="20" y="32">线性 linear（默认）</text>
-    <text class="t" x="20" y="54">必须恰好被消耗一次</text>
+    <rect x="22" y="58" width="86" height="38" rx="9" fill="#1e293b" stroke="#fca5a5" stroke-opacity=".6"/>
+    <text class="mono" x="65" y="83" text-anchor="middle" fill="#fecaca">V</text>
+    <path d="M 114 77 H 168" stroke="#fca5a5" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="176" y="58" width="128" height="38" rx="9" fill="#3b0a24" stroke="#f87171" stroke-opacity=".6"/>
+    <text class="t" x="240" y="82" text-anchor="middle" fill="#fecaca">消耗一次</text>
+    <text class="ok" x="22" y="124">✓ 匹配 / 传入 / 返回</text>
 
-    <rect x="24" y="78" width="86" height="36" rx="9" fill="#1e293b" stroke="#fca5a5" stroke-opacity=".6"/>
-    <text class="mono" x="67" y="101" text-anchor="middle" fill="#fecaca">值 V</text>
-    <path d="M 120 96 H 186" stroke="#fca5a5" stroke-width="2" marker-end="url(#arrow)"/>
-    <rect x="194" y="76" width="112" height="42" rx="9" fill="#3b0a24" stroke="#f87171" stroke-opacity=".65"/>
-    <text class="t" x="250" y="94" text-anchor="middle" fill="#fecaca">模式匹配 / 传入</text>
-    <text class="t" x="250" y="110" text-anchor="middle" fill="#fecaca">返回 / 存入</text>
-    <text class="ok" x="24" y="142">✓ 消耗一次 → 合法</text>
+    <rect x="22" y="146" width="282" height="50" rx="10" fill="#1e293b" fill-opacity=".85" stroke="#f87171" stroke-opacity=".4"/>
+    <text class="t" x="36" y="168">离开作用域但未消耗？</text>
+    <text class="no" x="36" y="188">✗ 编译错误</text>
 
-    <rect x="24" y="164" width="270" height="56" rx="10" fill="#1e293b" fill-opacity=".8" stroke="#f87171" stroke-opacity=".35"/>
-    <text class="t" x="38" y="188">离开作用域却未消耗？</text>
-    <text class="no" x="38" y="208">✗ 编译错误：值没有得到处理</text>
+    <text class="small" x="22" y="226">解构所有字段；线性枚举每个</text>
+    <text class="small" x="22" y="244">match 分支都必须消耗；</text>
+    <text class="small" x="22" y="262">for 会丢弃迭代器 → 用 while let</text>
 
-    <text class="small" x="24" y="242">消耗方式：解构全部字段</text>
-    <text class="mono" x="24" y="262" fill="#fecaca">let Holder { bytes, .. } = holder;</text>
-    <text class="small" x="24" y="286">线性枚举的每个 match 分支（含 panic</text>
-    <text class="small" x="24" y="304">分支）都要消耗线性字段；for 会丢弃</text>
-    <text class="small" x="24" y="322">迭代器，线性元素要用 while let。</text>
-
-    <!-- highlight pulse border -->
-    <rect x="-4" y="-4" width="334" height="334" rx="19" fill="none" stroke="#f87171" stroke-width="3" opacity="0">
+    <rect x="-4" y="-4" width="334" height="284" rx="19" fill="none" stroke="#f87171" stroke-width="3" opacity="0">
       <animate attributeName="opacity" values="1;1;0;0;0;0;1" keyTimes="0;0.2;0.26;0.55;0.65;0.93;1" dur="6s" repeatCount="indefinite"/>
     </rect>
+    <!-- moving dot in active window -->
+    <circle r="6" fill="#fca5a5">
+      <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M 108,77 H 176" keyPoints="0;0;1;1" keyTimes="0;0.03;0.2;1"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.18;0.22;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- Card 2 Drop -->
+  <!-- Drop -->
   <g transform="translate(378, 96)" filter="url(#shadow)">
-    <rect width="326" height="326" rx="16" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".45"/>
-    <text class="h" x="20" y="32">Drop（仿射）</text>
-    <text class="t" x="20" y="54">可离开作用域，自动丢弃一次</text>
+    <rect width="326" height="276" rx="16" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".45"/>
+    <text class="h" x="20" y="32">Drop</text>
+    <rect x="22" y="58" width="86" height="38" rx="9" fill="#1e293b" stroke="#fde68a" stroke-opacity=".6"/>
+    <text class="mono" x="65" y="83" text-anchor="middle" fill="#fef3c7">V</text>
+    <path d="M 114 77 H 160" stroke="#fde68a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="168" y="58" width="136" height="38" rx="9" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".6"/>
+    <text class="t" x="236" y="82" text-anchor="middle" fill="#fef3c7">离开作用域 → drop</text>
+    <text class="ok" x="22" y="124">✓ 自动清理一次</text>
 
-    <rect x="24" y="78" width="86" height="36" rx="9" fill="#1e293b" stroke="#fde68a" stroke-opacity=".6"/>
-    <text class="mono" x="67" y="101" text-anchor="middle" fill="#fef3c7">值 V</text>
-    <path d="M 120 96 H 186" stroke="#fde68a" stroke-width="2" marker-end="url(#arrow)"/>
-    <rect x="194" y="76" width="112" height="42" rx="9" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".65"/>
-    <text class="t" x="250" y="94" text-anchor="middle" fill="#fef3c7">离开作用域</text>
-    <text class="t" x="250" y="110" text-anchor="middle" fill="#fef3c7">自动调用 drop</text>
-    <text class="ok" x="24" y="142">✓ 自动清理 → 合法</text>
+    <rect x="22" y="146" width="282" height="50" rx="10" fill="#1e293b" fill-opacity=".85" stroke="#fbbf24" stroke-opacity=".4"/>
+    <text class="t" x="36" y="168">可移动、传入、放入容器</text>
+    <text class="no" x="36" y="188">✗ 不能随意复制</text>
 
-    <rect x="24" y="164" width="270" height="56" rx="10" fill="#1e293b" fill-opacity=".8" stroke="#fbbf24" stroke-opacity=".35"/>
-    <text class="t" x="38" y="188">可以移动、传入、放入容器</text>
-    <text class="t" x="38" y="208">但不能随意复制</text>
+    <text class="small" x="22" y="226">普通 Rattle 需显式声明：</text>
+    <text class="mono" x="22" y="248" fill="#fde68a">#[derive(Drop)]</text>
+    <text class="small" x="22" y="268">泛型丢弃 T 需 T: Drop</text>
 
-    <text class="small" x="24" y="242">普通 Rattle 需要显式声明：</text>
-    <text class="mono" x="24" y="262" fill="#fde68a">#[derive(Drop)]</text>
-    <text class="mono" x="24" y="280" fill="#fde68a">struct Pause { is_over: bool }</text>
-    <text class="small" x="24" y="304">泛型代码丢弃 T 需要 T: Drop 边界；</text>
-    <text class="small" x="24" y="322">递归类型派生 Drop 需终止性度量。</text>
-
-    <rect x="-4" y="-4" width="334" height="334" rx="19" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0">
+    <rect x="-4" y="-4" width="334" height="284" rx="19" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0">
       <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.24;0.3;0.52;0.58;0.95;1" dur="6s" repeatCount="indefinite"/>
     </rect>
+    <circle r="6" fill="#fde68a">
+      <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M 108,77 H 168" keyPoints="0;0;1;1" keyTimes="0;0.29;0.46;1"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.28;0.3;0.44;0.48;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- Card 3 Copy -->
+  <!-- Copy -->
   <g transform="translate(722, 96)" filter="url(#shadow)">
-    <rect width="326" height="326" rx="16" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
+    <rect width="326" height="276" rx="16" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
     <text class="h" x="20" y="32">Copy</text>
-    <text class="t" x="20" y="54">可自由复制，无析构函数</text>
+    <rect x="22" y="58" width="86" height="38" rx="9" fill="#1e293b" stroke="#a7f3d0" stroke-opacity=".6"/>
+    <text class="mono" x="65" y="83" text-anchor="middle" fill="#d1fae5">V</text>
+    <path d="M 114 72 H 168" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+    <path d="M 114 84 H 168" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+    <rect x="176" y="56" width="128" height="24" rx="7" fill="#0b3b2e" stroke="#34d399" stroke-opacity=".6"/>
+    <text class="mono" x="240" y="73" text-anchor="middle" fill="#d1fae5">V</text>
+    <rect x="176" y="84" width="128" height="24" rx="7" fill="#0b3b2e" stroke="#34d399" stroke-opacity=".6"/>
+    <text class="mono" x="240" y="101" text-anchor="middle" fill="#d1fae5">V</text>
+    <text class="ok" x="22" y="136">✓ 复制任意多次</text>
 
-    <rect x="24" y="78" width="86" height="36" rx="9" fill="#1e293b" stroke="#a7f3d0" stroke-opacity=".6"/>
-    <text class="mono" x="67" y="101" text-anchor="middle" fill="#d1fae5">值 V</text>
-    <path d="M 120 88 H 186" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
-    <path d="M 120 104 H 186" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
-    <rect x="194" y="68" width="112" height="26" rx="7" fill="#0b3b2e" stroke="#34d399" stroke-opacity=".6"/>
-    <text class="mono" x="250" y="85" text-anchor="middle" fill="#d1fae5">副本 V</text>
-    <rect x="194" y="100" width="112" height="26" rx="7" fill="#0b3b2e" stroke="#34d399" stroke-opacity=".6"/>
-    <text class="mono" x="250" y="117" text-anchor="middle" fill="#d1fae5">副本 V</text>
-    <text class="ok" x="24" y="150">✓ 复制任意多次 → 合法</text>
+    <rect x="22" y="156" width="282" height="46" rx="10" fill="#1e293b" fill-opacity=".85" stroke="#34d399" stroke-opacity=".4"/>
+    <text class="t" x="36" y="184">赋值 / 传参 = 复制；两边有效</text>
 
-    <rect x="24" y="170" width="270" height="56" rx="10" fill="#1e293b" fill-opacity=".8" stroke="#34d399" stroke-opacity=".35"/>
-    <text class="t" x="38" y="194">赋值、传参都会复制而不是移动</text>
-    <text class="t" x="38" y="214">原变量与新变量都保持有效</text>
+    <text class="small" x="22" y="234">数字、bool 等；无析构函数</text>
+    <text class="mono" x="22" y="256" fill="#a7f3d0">#[derive(Copy, Clone)]</text>
 
-    <text class="small" x="24" y="248">典型类型：数字、bool、坐标等</text>
-    <text class="mono" x="24" y="268" fill="#a7f3d0">#[derive(Copy, Clone)]</text>
-    <text class="small" x="24" y="292">注意：带析构函数或持有线性资源的</text>
-    <text class="small" x="24" y="310">类型不能是 Copy；Copy 类型仍可能</text>
-    <text class="small" x="24" y="328">有自定义 clone（泛型用 ExactClone）。</text>
-
-    <rect x="-4" y="-4" width="334" height="334" rx="19" fill="none" stroke="#34d399" stroke-width="3" opacity="0">
-      <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.54;0.6;0.9;0.95;0.99;1" dur="6s" repeatCount="indefinite"/>
+    <rect x="-4" y="-4" width="334" height="284" rx="19" fill="none" stroke="#34d399" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.54;0.6;0.88;0.93;0.98;1" dur="6s" repeatCount="indefinite"/>
     </rect>
+    <circle r="6" fill="#6ee7b7">
+      <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M 108,74 H 176" keyPoints="0;0;1;1" keyTimes="0;0.58;0.74;1"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.57;0.59;0.72;0.76;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <text class="small" x="36" y="462">动画依次高亮三类面板；核心区别：离开作用域时「必须被消耗」还是「允许自动丢弃/复制」。</text>
-  <text class="small" x="36" y="484">线性不等于绝不泄漏：安全代码仍可将线性值留在静态变量、Rc 环或 Slot 中而不消耗它。</text>
+  <text class="small" x="36" y="406">核心区别：离开作用域时，线性要求「已经被消耗」，Drop 允许「自动丢弃」，Copy 允许「复制」。</text>
 </svg>
