@@ -53,3 +53,119 @@ figure.diagram figcaption {
   opacity: 0.88;
 }
 
+/* 分步讲解播放器 */
+figure.diagram .diagram-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+figure.diagram .diagram-player-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-player-focus {
+  pointer-events: none;
+  animation: diagram-focus-dash 1.2s linear infinite;
+}
+
+@keyframes diagram-focus-dash {
+  to { stroke-dashoffset: -30; }
+}
+
+figure.diagram .diagram-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--table-border-color, #d8dee9);
+  background: var(--table-alternate-bg, rgba(148, 163, 184, 0.08));
+}
+
+.diagram-dots {
+  display: flex;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.diagram-dot {
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--table-border-color, #cbd5e1);
+  background: transparent;
+  color: inherit;
+  font: 700 0.8rem/1 "JetBrains Mono", Menlo, Consolas, monospace;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.diagram-dot.active {
+  opacity: 1;
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #111827;
+}
+
+.diagram-caption {
+  flex: 1 1 24rem;
+  min-width: 12rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.diagram-step-badge {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.navy .diagram-step-badge,
+.coal .diagram-step-badge,
+.ayu .diagram-step-badge {
+  color: #fde68a;
+}
+
+.diagram-controls {
+  display: flex;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.diagram-controls button {
+  min-width: 2rem;
+  height: 1.85rem;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--table-border-color, #cbd5e1);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.diagram-controls button:hover,
+.diagram-dot:hover {
+  border-color: #38bdf8;
+}
+
+@media (max-width: 700px) {
+  figure.diagram .diagram-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .diagram-controls { justify-content: flex-end; }
+}
+

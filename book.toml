@@ -12,6 +12,7 @@ preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/lispking/rattle-tutorial"
 edit-url-template = "https://github.com/lispking/rattle-tutorial/edit/main/{path}"
 additional-css = ["src/custom.css"]
+additional-js = ["src/diagram-player.js"]
 
 [output.html.search]
 enable = true
