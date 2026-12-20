@@ -53,6 +53,7 @@
   - [AnTT 语法速查](appendix/antt-cheatsheet.md)
   - [证明与策略速查](appendix/proof-cheatsheet.md)
   - [错误信息指南](appendix/errors.md)
+  - [图解索引](appendix/diagrams.md)
   - [命令速查](appendix/commands.md)
   - [语言限制与常见问题](appendix/limitations.md)
   - [术语表](appendix/glossary.md)

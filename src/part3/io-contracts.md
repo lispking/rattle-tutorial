@@ -2,6 +2,11 @@
 
 `tests/programs/cat` 是一个把标准输入复制到标准输出的程序。它证明了：程序只做读输入与写输出；如果输入结束，输出恰好是全部输入；如果失败，最近一次调用以错误结束；并且程序不会 panic。这个例子是学习 IO 契约的最佳入口。
 
+<figure class="diagram">
+  <img src="../images/io-log.svg" alt="动画图解：io.old 是调用前日志，每次系统调用被追加形成 io.new；always io 在每次调用后成立；requires/ensures io 与 File claim 描述各自的要求和保证">
+  <figcaption>图（动画）：系统调用日志。函数从 <code>io.old</code> 开始，每次调用依次追加到日志，<code>always io</code> 在每次追加后保持；返回时调用者看到 <code>io.new</code>。</figcaption>
+</figure>
+
 ## 源码与契约
 
 ```rust

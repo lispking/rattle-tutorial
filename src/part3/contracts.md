@@ -2,6 +2,11 @@
 
 契约写在函数签名之后、函数体之前，由若干子句和属性组成。本章整理常见的写法与规则；完整的语言参考见 Rattle 仓库的 `docs/REFERENCE.md`。
 
+<figure class="diagram">
+  <img src="../images/contract-clauses.svg" alt="动画图解：调用者必须证明 requires；函数体在证明目标约束下执行；返回时调用者获得 ensures 中的 result 与 x.new 等事实">
+  <figcaption>图：契约子句的方向。琥珀色 <code>requires</code> 由调用者证明后交给函数；绿色 <code>ensures</code> 在函数返回后成为调用者可用的事实。</figcaption>
+</figure>
+
 ## 基本属性与子句
 
 | 写法 | 含义 |
@@ -134,6 +139,11 @@ x +ℤ pos 1
 | `#[unconfined]` | — | 可退出并做任意 IO（如 `println!`） | 可由 crate 级/方言默认开启 |
 
 对 `main` 而言，`#[unconfined]` 的 `main` 不能用 `#[total]`，也不能有 `ensures`（因为它可以退出/做 IO）。功能契约应放在它调用的纯函数上，`main` 只负责 IO 与退出码。
+
+<figure class="diagram">
+  <img src="../images/effects-matrix.svg" alt="动画表格：total 不 panic、终止且不做 IO；never_panics 只保证不 panic；unconfined 允许退出和任意 IO；partial 撤销 crate 默认 total">
+  <figcaption>图：四种标记的保证对照。动图依次高亮每一行，帮助区分「不 panic」「终止」「可 IO」「覆盖默认」几个容易混淆的维度。</figcaption>
+</figure>
 
 ### 命名子句与 ghost 参数
 

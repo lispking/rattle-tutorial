@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc">
+  <title id="title">IO 契约与系统调用日志（动画）</title>
+  <desc id="desc">io.old 记录调用前系统调用日志，函数发起的调用追加形成 io.new；always io 在每次调用后成立；File claim 关联属于该文件的调用。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#16213e"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a" stop-opacity=".62"/><stop offset="100%" stop-color="#60a5fa" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e" stop-opacity=".62"/><stop offset="100%" stop-color="#fbbf24" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46" stop-opacity=".62"/><stop offset="100%" stop-color="#34d399" stop-opacity=".3"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/></filter>
+    <style>
+      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+    </style>
+  </defs>
+  <rect width="1080" height="450" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">IO 契约：系统调用是一条日志</text>
+  <text class="sub" x="36" y="63">函数开始时日志是 io.old；调用系统调用把它追加成 io.new；always io 在每次调用后成立</text>
+
+  <!-- log timeline -->
+  <line x1="80" y1="210" x2="1000" y2="210" stroke="#475569" stroke-width="3"/>
+  <g transform="translate(50, 172)" filter="url(#shadow)">
+    <rect width="150" height="76" rx="12" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
+    <text class="h" x="14" y="26" font-size="13">io.old</text>
+    <text class="mono" x="14" y="48">[...]</text>
+    <text class="small" x="14" y="66">之前的历史</text>
+  </g>
+
+  <g transform="translate(232, 172)">
+    <rect width="138" height="76" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".6">
+      <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.12;0.2;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text class="h" x="14" y="26" font-size="13">read(fd)</text>
+    <text class="small" x="14" y="50">call #1</text>
+    <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.12;0.2;0.92;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(402, 172)">
+    <rect width="138" height="76" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".6">
+      <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.32;0.4;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text class="h" x="14" y="26" font-size="13">write(fd)</text>
+    <text class="small" x="14" y="50">call #2</text>
+    <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.32;0.4;0.92;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(572, 172)">
+    <rect width="138" height="76" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".6">
+      <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.52;0.6;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text class="h" x="14" y="26" font-size="13">read(fd)</text>
+    <text class="small" x="14" y="50">call #3</text>
+    <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;0.52;0.6;0.92;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+
+  <g transform="translate(842, 172)" filter="url(#shadow)">
+    <rect width="158" height="76" rx="12" fill="url(#green)" stroke="#34d399" stroke-opacity=".6"/>
+    <text class="h" x="14" y="26" font-size="13">io.new</text>
+    <text class="mono" x="14" y="48">[...calls]</text>
+    <text class="small" x="14" y="66">返回时日志</text>
+  </g>
+  <path d="M 200 210 H 230" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 370 210 H 400" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 540 210 H 570" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 710 210 H 840" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- always io checks under calls -->
+  <g transform="translate(232, 286)">
+    <rect width="478" height="46" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
+    <text class="t" x="18" y="28">always io { P }：每次系统调用后都必须成立 ✓</text>
+  </g>
+
+  <!-- three clause chips -->
+  <g transform="translate(50, 362)">
+    <rect width="300" height="46" rx="11" fill="#3a2505" stroke="#f59e0b" stroke-opacity=".5"/>
+    <text class="mono" x="16" y="28" fill="#fde68a">requires io { P }</text>
+    <text class="small" x="176" y="28">调用前满足</text>
+  </g>
+  <g transform="translate(370, 362)">
+    <rect width="300" height="46" rx="11" fill="#0b3b2e" stroke="#34d399" stroke-opacity=".5"/>
+    <text class="mono" x="16" y="28" fill="#bbf7d0">ensures io { Q }</text>
+    <text class="small" x="166" y="28">返回时得到</text>
+  </g>
+  <g transform="translate(690, 362)">
+    <rect width="310" height="46" rx="11" fill="#172554" stroke="#60a5fa" stroke-opacity=".5"/>
+    <text class="mono" x="16" y="28" fill="#bfdbfe">File claim + Logged</text>
+    <text class="small" x="188" y="28">文件拥有的调用</text>
+  </g>
+
+  <text class="small" x="36" y="434">逻辑不知道系统调用名；日志记录完整历史，由 specs 说明哪些调用是读/写。cat 的 Copying/Lags 等规格都建立在这份日志上。</text>
+
+  <!-- moving call token -->
+  <circle r="6" fill="#fbbf24">
+    <animateMotion dur="6s" repeatCount="indefinite" path="M 200,210 H 840"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+</svg>

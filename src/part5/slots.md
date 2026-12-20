@@ -161,6 +161,11 @@ impl<T> Stack<T> {
 - 在方法契约中写 `old`/`new` 的列表关系；
 - 为 `Drop` 决定如何清空剩余元素。
 
+<figure class="diagram">
+  <img src="../images/owns-memory.svg" alt="动画图解：类型 T 通过 impl Owns 的 Value、decode 和 definition 的 owned/lent/pinned 字段解释自己拥有什么；手写证明用 room、points、own 断言描述内存资源">
+  <figcaption>图（动画）：<code>Owns</code> 与分离逻辑断言。先看 <code>Value</code>/<code>decode</code> 解释契约值，再看 <code>definition</code> 把 <code>owned</code>/<code>lent</code>/<code>pinned</code> 与 <code>room</code>/<code>points</code>/<code>own</code> 资源连接起来。</figcaption>
+</figure>
+
 ## 自定义 `Owns`：`Held` 例子
 
 当类型拥有的资源不能由字段类型直接表达时，实现 `Owns`：

@@ -26,6 +26,11 @@ my_crate/
 - `specs/`、`proofs/`、`lemmas/` 中，子文件夹 `NAME` 需要在旁边有 `NAME.antt`，并用 `pub mod` 列出其中的文件；`proofs/Invariants.antt` 不需要这样的 `mod` 行。
 - 契约中写 `specs.name` 只能引用 `specs/Lib.antt` 导出的名字；其他文件通过完整路径或 `pub use`/`pub from ... use ...` 暴露。
 
+<figure class="diagram">
+  <img src="../images/crate-layout.svg" alt="动画图解：src 写代码与契约，specs 提供数学词汇，proofs 填证明，BUILD 定义规则，编译器生成目标，AnTT 检查得到 verdict">
+  <figcaption>图：一个 crate 中 <code>src/</code>、<code>specs/</code>、<code>proofs/</code>、<code>BUILD.bazel</code> 的关系。流动小点表示编译与检查路径。</figcaption>
+</figure>
+
 ## 常见规则类型
 
 | 规则 | 用途 |

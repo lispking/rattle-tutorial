@@ -30,6 +30,11 @@ pub fn push(&mut self, value: T)
 
 `&pin` 引用在契约中稍有不同：`x.reference.now` 表示它指向的内容（见[闭包、异步与 Pin](async-pin.md)）。
 
+<figure class="diagram">
+  <img src="../images/old-new-seen.svg" alt="动画时间轴：&mut 参数的 x.old 是调用前值，x.new 是借用结束时值；&T 使用 x.now；Seen 保存调用前快照">
+  <figcaption>图：契约里的时间轴与 <code>Seen&lt;T&gt;</code>。白色滑块从 <code>old</code> 移动到 <code>new</code>，而 <code>Seen</code> 快照固定在旧时刻，供不变量引用历史值。</figcaption>
+</figure>
+
 ## 借用检查按路径追踪
 
 Rattle 的借用检查器按控制流路径分别追踪借用。这样，在一个分支里返回借用不会阻塞其他分支中的代码。这是 Rust 的非词法生命周期思路在 Rattle 中的延续，但在一些边缘情形上 Rattle 的规则更宽松。详细规则见编译器 `compiler/borrowck/README.md`。

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+  <title id="title">Pin 与自引用 future（动画）</title>
+  <desc id="desc">可以移动时，future 内部指向自身字段的引用会悬空；&amp;pin mut 固定地址后，自引用保持有效。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#16213e"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7f1d1d" stop-opacity=".55"/><stop offset="100%" stop-color="#f87171" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46" stop-opacity=".55"/><stop offset="100%" stop-color="#34d399" stop-opacity=".26"/></linearGradient>
+    <marker id="arrowR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/></marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/></filter>
+    <style>
+      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #e0f2fe; }
+      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .no { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
+      .ok { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
+    </style>
+  </defs>
+  <rect width="1080" height="440" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">Pin：为什么自引用 future 不能被移动</text>
+  <text class="sub" x="36" y="63">future 跨 await 保存指向自身字段的引用；地址一变，引用就失效</text>
+
+  <!-- Left: movable -->
+  <g transform="translate(36, 96)" filter="url(#shadow)">
+    <rect width="480" height="292" rx="16" fill="url(#red)" stroke="#f87171" stroke-opacity=".5"/>
+    <text class="h" x="20" y="30">移动位置 ✗</text>
+    <text class="small" x="20" y="52">future 在内存中搬家</text>
+
+    <!-- moving box -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="70,150;70,150;180,150;180,150;70,150" keyTimes="0;0.12;0.6;0.9;1" dur="6s" repeatCount="indefinite"/>
+      <rect width="210" height="96" rx="12" fill="#0f172a" stroke="#fca5a5" stroke-opacity=".65"/>
+      <text class="h" x="14" y="25" font-size="13">Future</text>
+      <rect x="14" y="38" width="84" height="34" rx="8" fill="#1e293b" stroke="#fca5a5" stroke-opacity=".5"/>
+      <text class="mono" x="56" y="60" text-anchor="middle">copy</text>
+      <rect x="112" y="38" width="84" height="34" rx="8" fill="#1e293b" stroke="#fca5a5" stroke-opacity=".5"/>
+      <text class="mono" x="154" y="60" text-anchor="middle">&amp;mut</text>
+    </g>
+    <!-- dangling arrow light after move -->
+    <path d="M 258 190 C 300 220 250 250 210 236" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowR)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.3;0.85;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <text class="no" x="290" y="246">指针悬空 ✗</text>
+    <text class="small" x="20" y="276">移动后地址改变，旧引用不再指向 copy 字段</text>
+  </g>
+
+  <!-- Right: pinned -->
+  <g transform="translate(564, 96)" filter="url(#shadow)">
+    <rect width="480" height="292" rx="16" fill="url(#green)" stroke="#34d399" stroke-opacity=".5"/>
+    <text class="h" x="20" y="30">&amp;pin mut 固定位置 ✓</text>
+    <text class="small" x="20" y="52">轮询时地址保持不变</text>
+
+    <g transform="translate(120, 150)">
+      <rect width="230" height="96" rx="12" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".65"/>
+      <text class="h" x="14" y="25" font-size="13">Future（pinned）</text>
+      <rect x="14" y="38" width="88" height="34" rx="8" fill="#1e293b" stroke="#6ee7b7" stroke-opacity=".5"/>
+      <text class="mono" x="58" y="60" text-anchor="middle">copy</text>
+      <rect x="126" y="38" width="88" height="34" rx="8" fill="#1e293b" stroke="#6ee7b7" stroke-opacity=".5"/>
+      <text class="mono" x="170" y="60" text-anchor="middle">&amp;mut</text>
+      <!-- self reference arrow curve inside -->
+      <path d="M 142 72 C 142 110 58 110 58 78" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+      <!-- pin lock badge -->
+      <g transform="translate(186, -18)">
+        <rect width="44" height="26" rx="13" fill="#065f46" stroke="#34d399" stroke-opacity=".65"/>
+        <text class="small" x="22" y="18" text-anchor="middle" fill="#d1fae5">pin</text>
+        <animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <text class="ok" x="170" y="274">地址固定 → 自引用始终有效</text>
+  </g>
+
+  <text class="small" x="36" y="416">Pin&lt;&amp;mut T&gt; = &amp;pin mut T　·　Pin&lt;Box&lt;T&gt;&gt; = PinBox&lt;T&gt;　·　Future::poll 通过 &amp;pin mut self 轮询</text>
+</svg>

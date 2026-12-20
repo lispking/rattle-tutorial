@@ -27,6 +27,11 @@ let next = |n: u8| -> u8
 
 一个 pin 参数会「就地」接收实参，所以实参本身可能已经被 pin。带 pin 参数的 `async fn` 会返回线性 future，只能按名称调用；如果作为值使用，实参按值传入，其 `impl Trait` 返回值需要 `use<>`。
 
+<figure class="diagram">
+  <img src="../images/pin-self-ref.svg" alt="动画对比：可移动的 future 内部自引用会因位置变化而悬空；&pin mut 固定地址后自引用保持有效">
+  <figcaption>图（动画）：为什么 future 需要 Pin。左侧 future 移动时指向自身字段 <code>copy</code> 的借用会失效（箭头变红）；右侧被 <code>&amp;pin mut</code> 固定后地址不变，自引用始终有效。</figcaption>
+</figure>
+
 ## `async` 与 `async` 块
 
 `async` 块可以拥有与 `async fn` 相同的契约子句。例如，`tests/programs/blocks` 展示了一个带子句的 `async` 块。规则要点：

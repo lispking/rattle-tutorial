@@ -2,6 +2,11 @@
 
 `tests/programs/quadratic` 展示如何验证 IEEE 754 浮点程序：证明普通 `f64` 运算不会产生 NaN、证明浮点公式的数学值、以及在允许 NaN 时给出确定的行为。它是理解「浮点 ≠ 实数」与 `MaybeNan` 用法的关键例子。
 
+<figure class="diagram">
+  <img src="../images/float-obligations.svg" alt="动画对比：普通 f64 运算链每一步都要证明结果非 NaN，需要范围与非零前提；MaybeNan 允许 NaN，没有非 NaN 义务，结果对应规范化数学值">
+  <figcaption>图（动画）：普通 <code>f64</code> 与 <code>MaybeNan&lt;f64&gt;</code> 的义务差异。上排每个运算都挂着「≠ NaN」目标，需要范围/非零前提；下排可用规范化数学值直接描述结果。</figcaption>
+</figure>
+
 ## 程序
 
 `tests/programs/quadratic/roots/src/lib.rt`：

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc">
+  <title id="title">Owns 与手写证明资源（动画）</title>
+  <desc id="desc">自定义类型通过 Owns 的 definition 说明 owned/lent/pinned 资源；手写证明用 room、points、own 等断言描述内存所有权。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#16213e"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a" stop-opacity=".62"/><stop offset="100%" stop-color="#60a5fa" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e" stop-opacity=".62"/><stop offset="100%" stop-color="#fbbf24" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46" stop-opacity=".62"/><stop offset="100%" stop-color="#34d399" stop-opacity=".3"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/></filter>
+    <style>
+      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+    </style>
+  </defs>
+  <rect width="1080" height="450" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="40">Owns：类型向契约解释自己拥有什么</text>
+  <text class="sub" x="36" y="63">物理字段在内；Owns 的 definition 把 owned / lent / pinned 与内存资源连接起来</text>
+
+  <!-- Struct -->
+  <g transform="translate(36, 104)" filter="url(#shadow)">
+    <rect width="250" height="150" rx="14" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
+    <text class="h" x="18" y="30">类型 T（MIR）</text>
+    <text class="mono" x="18" y="58">ptr : NonNull&lt;u64&gt;</text>
+    <text class="t" x="18" y="84">&amp;、&amp;mut、pin 共享</text>
+    <text class="small" x="18" y="108">物理表示 ≠ 契约值</text>
+  </g>
+  <path d="M 286 170 H 330" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Owns -->
+  <g transform="translate(334, 104)" filter="url(#shadow)">
+    <rect width="250" height="260" rx="14" fill="#0f172a" fill-opacity=".88" stroke="#fbbf24" stroke-opacity=".5"/>
+    <text class="h" x="18" y="30">impl Owns</text>
+    <text class="mono" x="18" y="58" fill="#fde68a">Value = ℕ</text>
+    <text class="mono" x="18" y="82" fill="#fde68a">decode : ...</text>
+    <text class="t" x="18" y="112">definition：</text>
+    <rect x="18" y="126" width="214" height="34" rx="8" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".45"/>
+    <text class="mono" x="30" y="148" fill="#fef3c7">owned</text>
+    <rect x="18" y="168" width="214" height="34" rx="8" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
+    <text class="mono" x="30" y="190" fill="#d1fae5">lent</text>
+    <rect x="18" y="210" width="214" height="34" rx="8" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".45"/>
+    <text class="mono" x="30" y="232" fill="#bfdbfe">pinned</text>
+  </g>
+  <path d="M 584 230 H 628" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Memory / assertions -->
+  <g transform="translate(632, 104)" filter="url(#shadow)">
+    <rect width="412" height="150" rx="14" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
+    <text class="h" x="18" y="30">手写证明断言（分离逻辑）</text>
+    <rect x="18" y="50" width="110" height="44" rx="9" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".5"/>
+    <text class="mono" x="73" y="67" text-anchor="middle" fill="#d1fae5">room</text>
+    <text class="small" x="73" y="84" text-anchor="middle">位置</text>
+    <path d="M 134 72 H 158" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="164" y="50" width="112" height="44" rx="9" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".5"/>
+    <text class="mono" x="220" y="67" text-anchor="middle" fill="#d1fae5">points</text>
+    <text class="small" x="220" y="84" text-anchor="middle">写入值</text>
+    <path d="M 282 72 H 306" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="312" y="50" width="82" height="44" rx="9" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".5"/>
+    <text class="mono" x="353" y="67" text-anchor="middle" fill="#d1fae5">own</text>
+    <text class="small" x="353" y="84" text-anchor="middle">值拥有</text>
+    <text class="small" x="18" y="122">每一步释放/转移资源都必须说明归还什么；</text>
+    <text class="small" x="18" y="140">否则无法证明没有 use-after-free 或重复释放。</text>
+  </g>
+
+  <!-- heap resource -->
+  <g transform="translate(632, 278)" filter="url(#shadow)">
+    <rect width="412" height="86" rx="14" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
+    <text class="h" x="18" y="28">内存资源（堆 / 栈 / 分配）</text>
+    <text class="mono" x="18" y="52" fill="#bfdbfe">allocation / raw bytes / value</text>
+    <text class="small" x="18" y="72">ownership 的释放权只能返回给来源</text>
+  </g>
+  <path d="M 838 230 V 276" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text class="small" x="36" y="410">读图：先看 Owns 的 Value/decode（契约看到的数学值），再看 definition 三个字段分别说明 owned/lent/pinned 持有什么资源。</text>
+
+  <!-- animations -->
+  <circle r="6" fill="#fde68a">
+    <animateMotion dur="4s" repeatCount="indefinite" path="M 286,170 H 330 V 230 H 584 H 628"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="5" fill="#6ee7b7">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M 73,90 V 100 M 220,90 V 100 M 353,90 V 100" />
+    <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="838" cy="252" r="5" fill="#93c5fd">
+    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

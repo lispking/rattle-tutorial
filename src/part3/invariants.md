@@ -123,6 +123,11 @@ below-ghosts = record { limit = 5 }
 - `Model` 决定契约看到什么数学值，隐藏内部表示。
 - `Slot` 与 `Seen` 是表达部分初始化和历史值的两个标准工具。
 
+<figure class="diagram">
+  <img src="../images/model-invariants.svg" alt="动画图解：物理字段与 ghost 不变量通过 impl Model 映射为数学值，契约只使用这个数学值；方法和构造函数必须保持不变量">
+  <figcaption>图：<code>Model</code> 与 ghost 不变量。契约看到的是 <code>Model</code> 计算出的数学值；任何修改字段的方法都要证明 ghost 不变量仍成立。</figcaption>
+</figure>
+
 ## 从零编写一个带不变量的类型
 
 以「始终为偶数」的 `Even` 为例，建议按以下步骤设计：
@@ -194,6 +199,11 @@ pub trait Score {
 - `Stack<T>` 用 `ghost packed` 说明前 `len` 个槽已满，从而让 `push` / `pop` 安全实现而无需运行时标记；
 - `Slot` 不负责析构其中的值，所以派生 `Drop` 会泄漏未取出的值；手写 `Drop` 或确保先 `take`；
 - 相关规格在 `core` 的 `specs/Unsafe/Slot.antt`（`AreFullIn`、`contents` 等）。
+
+<figure class="diagram">
+  <img src="../images/slot-state.svg" alt="动画图解：Slot 数组前 len 个槽已满，push 把 v3 放入 slot 2 并使 len 从 2 变为 3，packed 不变量覆盖前 len 个槽">
+  <figcaption>图（动画）：<code>Slot&lt;T&gt;</code> 与 <code>packed</code> 不变量。绿框随 <code>len</code> 扩展或收缩；<code>take()</code> 能安全读取槽，是因为不变量保证该槽已满。</figcaption>
+</figure>
 
 关于 `Slot` 的契约细节：
 
