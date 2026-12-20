@@ -593,8 +593,6 @@
     let current = 0;
     let phase = prefersReducedMotion() ? "reduced" : (readAutoplayPref() ? "idle" : "paused");
     let visible = !("IntersectionObserver" in window);
-    let hovered = false;
-    let focusWithin = false;
     let dwellArmed = false;
     let dwellRemaining = 0;
     let dwellStartedAt = 0;
@@ -643,7 +641,6 @@
     function computeActive() {
       if (phase === "reduced" || phase === "paused" || phase === "done" || phase === "idle") return false;
       if (!visible || document.hidden) return false;
-      if (phase === "auto" && (hovered || focusWithin)) return false;
       return phase === "auto" || phase === "playing";
     }
 
@@ -836,12 +833,6 @@
       }
     });
 
-    figure.addEventListener("pointerenter", () => { hovered = true; syncPlayback(); });
-    figure.addEventListener("pointerleave", () => { hovered = false; syncPlayback(); });
-    figure.addEventListener("focusin", () => { focusWithin = true; syncPlayback(); });
-    figure.addEventListener("focusout", (event) => {
-      if (!figure.contains(event.relatedTarget)) { focusWithin = false; syncPlayback(); }
-    });
     document.addEventListener("visibilitychange", syncPlayback);
 
     function onIntersect(entries) {
