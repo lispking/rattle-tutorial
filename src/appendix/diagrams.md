@@ -23,7 +23,7 @@
 | crate 布局（动画） | `src/`、`specs/`、`proofs/`、`BUILD` | [Crate 与 Bazel 规则](../part4/bazel.md) |
 | Owns 与手写证明资源（动画） | `Owns`、`owned/lent/pinned`、`room/points/own` | [手写证明与 Slots](../part5/slots.md) |
 
-> 提示：图解进入视口后自动播放一次；鼠标悬停、键盘聚焦、切到其他标签页或滚出屏幕时会暂停，离开后继续。若阅读器不支持 JavaScript 或动画，静态 SVG 与图注仍完整说明了解图顺序。
+> 提示：图解进入视口后自动播放并依次切换步骤；切到其他标签页或滚出屏幕时会暂停，回到页面后继续。若阅读器不支持 JavaScript 或动画，静态 SVG 与图注仍完整说明了解图顺序。
 
 ## 如何播放
 
