@@ -1,0 +1,31 @@
+/* 面向中文阅读的轻量排版微调 */
+
+:root {
+  --content-max-width: 920px;
+}
+
+.content {
+  line-height: 1.8;
+}
+
+.content main {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+.content code {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.content pre code {
+  line-height: 1.55;
+}
+
+.content table {
+  font-size: 0.95em;
+}
+
+.content blockquote {
+  border-left-color: var(--quote-border, #c5c5c5);
+}

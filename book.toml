@@ -1,0 +1,26 @@
+[book]
+title = "Rattle 教程"
+authors = ["King"]
+description = "面向实践者的 Rattle 语言与程序验证在线教程"
+language = "zh-CN"
+src = "src"
+
+[output.html]
+site-url = "/rattle-tutorial/"
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/lispking/rattle-tutorial"
+edit-url-template = "https://github.com/lispking/rattle-tutorial/edit/main/{path}"
+additional-css = ["src/custom.css"]
+
+[output.html.search]
+enable = true
+limit-results = 30
+
+[output.html.playground]
+runnable = false
+copyable = true
+
+[output.html.fold]
+enable = true
+level = 1
