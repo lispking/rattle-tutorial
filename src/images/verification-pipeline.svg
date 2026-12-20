@@ -111,7 +111,7 @@
 
   <!-- feedback loop -->
   <path d="M 967 254 V 352 H 545 V 256" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#arrowWarn)"/>
-  <rect x="590" y="334" width="280" height="36" rx="10" fill="#3a2505" fill-opacity=".92" stroke="#f59e0b" stroke-opacity=".45"/>
+  <rect x="590" y="334" width="304" height="36" rx="10" fill="#3a2505" fill-opacity=".92" stroke="#f59e0b" stroke-opacity=".45"/>
   <text class="small" x="606" y="357" fill="#fde68a">反馈：missing goal / ? → 改契约或证明</text>
 
   <!-- animated flow dots between stages -->
