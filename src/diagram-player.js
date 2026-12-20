@@ -204,7 +204,7 @@
 
   function dwellFor(text) {
     const len = String(text || "").length;
-    return Math.max(4200, Math.min(9000, 3400 + len * 45));
+    return Math.max(2400, Math.min(5600, 1500 + len * 40));
   }
 
   function svgEl(name) {
@@ -435,7 +435,7 @@
       const veilFrom = veilEl ? (parseFloat(veilEl.getAttribute("opacity")) || 0) : 0;
       const veilTo = boxes.length ? 1 : 0;
       const startedAt = performance.now();
-      const duration = 420;
+      const duration = 340;
 
       function frame(now) {
         const p = Math.max(0, Math.min(1, (now - startedAt) / duration));
@@ -483,7 +483,7 @@
       }
       const from = svgTime;
       const startedAt = performance.now();
-      const duration = 620;
+      const duration = 480;
       function frame(now) {
         const p = Math.max(0, Math.min(1, (now - startedAt) / duration));
         const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
