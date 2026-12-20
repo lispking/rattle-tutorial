@@ -185,6 +185,13 @@ fn run_for<F: Future + Drop>(mut polls: u32, mut future: F) -> Option<F::Output>
 - `EveryCallEnds`：对 pending 状态的 poll 终止，并且对最终 `last` 的 drop 终止；
 - `SomeCallPanics`：存在一次 pending poll 可能 panic，或最终 drop 可能 panic。
 
+<figure class="diagram">
+  <img src="../images/async-poll-cancel.svg" alt="take_two 的轮询与取消状态机：poll 1/2 Pending，poll 3 Ready 返回 21 且 next 为 12；在 poll 2 后丢弃触发 canceled，next 保持 10">
+  <figcaption>图 5-1（动画）：结合 <code>run_for</code> 的轮询次数看这张图——<code>polls = 2</code> 在 Pending 处丢弃（红色取消路径），<code>polls = 3</code> 走到 Ready（绿色完成路径）。</figcaption>
+</figure>
+
+读图时对照 `is_all_or_nothing` 的两个分支：`Some(sum)` 对应绿色路径的 `sum = 21, next = 12`；`None` 对应红色取消路径的 `next = 10`。两条路径合起来正是 `ensures { result ≡ true }` 要证明的「全有或全无」。
+
 ### `is_all_or_nothing`：用轮询次数构造取消场景
 
 ```rust

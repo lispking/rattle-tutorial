@@ -100,6 +100,17 @@ impl Future for Pause {
 - `Waker` 的契约有限：`Waker::wake_by_ref` 可能 panic（因为没有约定其 task 的方法），所以不能在要求 `never_panics` 的代码中随意使用；`Pause` 示例是永远 pending 而不唤醒的 future；
 - 没有 `poll_fn`、`future::pending` 等函数的契约，因此它们的 panic/终止状态在证明中未知。
 
+<figure class="diagram">
+  <img src="../images/async-poll-cancel.svg" alt="动画状态机：take_two 在 poll 1/2 返回 Pending，poll 3 返回 Ready(21) 且 next 为 12；若 poll 2 后丢弃则走取消路径，next 保持 10">
+  <figcaption>图 2-4（动画）：以 <code>take_two</code> 为例的轮询与取消状态机。绿色光点是「完成路径」，红色光点是「在 Pending 处丢弃」的取消路径。</figcaption>
+</figure>
+
+读图要点：
+
+- **`Pending` 是取消发生的位置**：future 在等待期间可能被丢弃，因此 `canceled { .. }` 必须说明此时哪些状态保持不变；
+- **`Ready` 之后不能再 poll**：编译器生成的 future 对已就绪 future 再次 poll 会 panic；
+- **pin 保证地址固定**：轮询通过 `&pin mut`，这样跨 `await` 保存的自引用（如 `take_two` 对局部 `copy` 的借用）在移动 future 时不会悬空。
+
 ## `async` 块、闭包与取消
 
 ### `async` 块
