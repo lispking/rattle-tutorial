@@ -1,5 +1,9 @@
 # 延伸阅读
 
+## 教程参考部分
+
+- [语言与实现参考](../part6/index.md)：词法/模块、类型/表达式、Trait/借用、FFI/汇编、证明系统、标准库 API、方言/Bazel/工具与 AnTT 深度参考。
+
 ## 上游仓库与源码
 
 - 上游源码仓库：<https://github.com/anthropics/rattle>

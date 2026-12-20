@@ -273,6 +273,8 @@ checked_inc! { inc_small: u8, 255; }
 
 **提示**：参考 `cat/proofs/Guarantee.antt`：定义一个等式 `its_claim : main-guarantee ≡ λ _. record { always = ...; ensures = ...; may_panic = false; total = none; detaches = true; limit = none; }`，并给出 `refl`（或证明该等式）。当 `main` 的标记或子句被修改时，证明会失败。
 
+> 做练习遇到语法、标准库或工具细节问题时，查阅[语言与实现参考](../part6/index.md)。
+
 ## 进一步练习来源
 
 - `tests/programs/README.md` 中每个程序都列出「必须不证明」的变体：尝试理解为什么这些变体无法通过；

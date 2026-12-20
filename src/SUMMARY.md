@@ -48,6 +48,16 @@
   - [更多示例与代码地图](part5/more-examples.md)
   - [练习与参考答案](part5/exercises.md)
 
+- [语言与实现参考](part6/index.md)
+  - [词法、模块与条件编译](part6/lexical-modules.md)
+  - [类型、表达式与模式](part6/types-expressions.md)
+  - [Trait、泛型与借用检查](part6/traits-borrowck.md)
+  - [FFI、ABI 与内联汇编](part6/ffi-assembly.md)
+  - [证明系统参考](part6/proof-system.md)
+  - [标准库 API 参考](part6/stdlib-api.md)
+  - [方言、Bazel 与工具参考](part6/dialect-bazel-tooling.md)
+  - [AnTT 深度参考](part6/antt-reference.md)
+
 - [附录](appendix/index.md)
   - [Rattle 语法速查](appendix/rattle-cheatsheet.md)
   - [AnTT 语法速查](appendix/antt-cheatsheet.md)
