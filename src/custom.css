@@ -29,3 +29,27 @@
 .content blockquote {
   border-left-color: var(--quote-border, #c5c5c5);
 }
+
+/* 解释性图解：自适应宽度、圆角与图注 */
+figure.diagram {
+  margin: 1.6rem 0;
+  padding: 0;
+}
+
+figure.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--table-border-color, #d8dee9);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+figure.diagram figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--fg, #4b5563);
+  opacity: 0.88;
+}
+

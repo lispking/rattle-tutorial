@@ -2,6 +2,17 @@
 
 这一章从最简单的功能正确性例子出发，把「写契约 → 看到目标 → 写证明 → 构建通过」的完整流程走一遍。
 
+<figure class="diagram">
+  <img src="../images/verification-pipeline.svg" alt="契约验证流水线：源码与契约经前端与 MIR 生成证明目标，填证明后由 AnTT 检查，通过产出 verdict，失败反馈 missing goal">
+  <figcaption>图 1-1：一次构建中的契约验证流水线。先看最下方的「读图要点」，再按 1→5 的顺序读图。</figcaption>
+</figure>
+
+读图时抓住三个关系：
+
+1. **契约不是运行时检查**，而是写在 `specs/` 数学词汇上的命题；
+2. **编译器把契约变成证明目标**，再把证明目标排成 `needs.FN-needs` 记录类型——证明这个函数，就是构造该记录类型的一个值；
+3. **AnTT 检查证明项的类型**；通过才产出 `verdict`，失败时根据退出码和 `missing goal` 回到源码、契约或证明。
+
 ## 一个求最大值的函数
 
 在普通 Rattle（没有 `#![dialect(Rust)]`）中，可以这样写：

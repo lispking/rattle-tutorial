@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
+  <title id="title">所有权与借用规则：共享借用、独占借用与移动</title>
+  <desc id="desc">唯一所有者可以把值借给多个共享引用，或借给一个独占引用；移动会转移所有权并使原变量失效。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="owner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#047857" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b45309" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9d174d" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity=".28"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowPink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
+    </filter>
+    <style>
+      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 11px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .ok { font: 700 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
+      .no { font: 700 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="500" rx="18" fill="url(#bg)"/>
+  <text class="title" x="36" y="42">所有权与借用：三件事分清楚</text>
+  <text class="sub" x="36" y="66">每个值任意时刻只有一个所有者；借用不转移所有权，移动会转移所有权。</text>
+
+  <!-- Owner center -->
+  <g transform="translate(438, 112)" filter="url(#shadow)">
+    <rect width="204" height="112" rx="16" fill="url(#owner)" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text class="h" x="24" y="32" text-anchor="start">所有者变量 a</text>
+    <text class="mono" x="24" y="56">let a = Value;</text>
+    <rect x="58" y="68" width="88" height="28" rx="8" fill="#1e3a8a" fill-opacity=".9" stroke="#93c5fd" stroke-opacity=".5"/>
+    <text class="t" x="102" y="87" text-anchor="middle" fill="#e0f2fe">值 V</text>
+  </g>
+
+  <!-- Panel 1: shared borrows -->
+  <g transform="translate(34, 124)" filter="url(#shadow)">
+    <rect width="320" height="178" rx="14" fill="url(#green)" stroke="#34d399" stroke-opacity=".45"/>
+    <text class="h" x="20" y="30">① 共享借用 &amp;T</text>
+    <text class="t" x="20" y="52">只读；可同时存在多个</text>
+    <circle cx="64" cy="94" r="10" fill="#34d399" fill-opacity=".85"/>
+    <text class="small" x="64" y="120" text-anchor="middle">&amp;a</text>
+    <circle cx="160" cy="94" r="10" fill="#34d399" fill-opacity=".85"/>
+    <text class="small" x="160" y="120" text-anchor="middle">&amp;a</text>
+    <circle cx="256" cy="94" r="10" fill="#34d399" fill-opacity=".85"/>
+    <text class="small" x="256" y="120" text-anchor="middle">&amp;a</text>
+    <path d="M 264 104 C 310 140 210 146 190 130" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text class="small" x="20" y="146">互不修改；读到的值在借用期间稳定</text>
+    <text class="ok" x="20" y="166">✓ 多个 &amp;T 可以并存</text>
+  </g>
+  <path d="M 354 198 C 390 190 398 178 438 170" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Panel 2: exclusive borrow -->
+  <g transform="translate(726, 124)" filter="url(#shadow)">
+    <rect width="320" height="178" rx="14" fill="url(#orange)" stroke="#fbbf24" stroke-opacity=".45"/>
+    <text class="h" x="20" y="30">② 独占借用 &amp;mut T</text>
+    <text class="t" x="20" y="52">唯一；期间禁止其他读写或移动</text>
+    <circle cx="80" cy="94" r="12" fill="#fbbf24" fill-opacity=".9"/>
+    <text class="small" x="80" y="120" text-anchor="middle">&amp;mut a</text>
+    <path d="M 108 94 H 206" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrowOrange)"/>
+    <text class="small" x="158" y="82" text-anchor="middle">可写</text>
+    <text class="no" x="244" y="90">✗ 不得同时</text>
+    <text class="no" x="244" y="108">有其他借用</text>
+    <text class="no" x="244" y="126">或移动 a</text>
+    <text class="small" x="20" y="152">结束借用后，&amp;mut 的新值通过 x.new 描述</text>
+    <text class="ok" x="20" y="170">✓ 同一时刻最多一个 &amp;mut T</text>
+  </g>
+  <path d="M 726 198 C 690 190 682 178 642 170" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Bottom: move -->
+  <g transform="translate(34, 330)" filter="url(#shadow)">
+    <rect width="1012" height="124" rx="14" fill="url(#pink)" stroke="#f472b6" stroke-opacity=".42"/>
+    <text class="h" x="20" y="30">③ 移动 move：所有权从 a 转到 b</text>
+    <text class="t" x="20" y="52">传递值、赋值给新变量或放入容器时发生；除非类型是 Copy。</text>
+
+    <g transform="translate(40, 72)">
+      <rect width="120" height="34" rx="9" fill="#1e293b" stroke="#f472b6" stroke-opacity=".7"/>
+      <text class="mono" x="60" y="23" text-anchor="middle" fill="#fbcfe8">a = V</text>
+    </g>
+    <path d="M 176 89 H 286" stroke="#f472b6" stroke-width="2.4" marker-end="url(#arrowPink)"/>
+    <text class="small" x="231" y="80" text-anchor="middle">移动 V</text>
+    <g transform="translate(302, 72)">
+      <rect width="120" height="34" rx="9" fill="#1e293b" stroke="#f472b6" stroke-opacity=".7"/>
+      <text class="mono" x="60" y="23" text-anchor="middle" fill="#fbcfe8">b = V</text>
+    </g>
+    <g transform="translate(462, 66)">
+      <rect width="198" height="44" rx="10" fill="#3b0a24" fill-opacity=".95" stroke="#f87171" stroke-opacity=".7"/>
+      <text class="no" x="99" y="20" text-anchor="middle">a 现在不可再用</text>
+      <text class="small" x="99" y="36" text-anchor="middle" fill="#fecdd3">use after move = 编译错误</text>
+    </g>
+    <text class="small" x="708" y="86" fill="#fbcfe8">契约中</text>
+    <text class="mono" x="762" y="86" fill="#fbcfe8">old / new</text>
+    <text class="small" x="850" y="86">描述 &amp;mut 指向值在借用前后的变化</text>
+    <text class="small" x="708" y="106" fill="#fbcfe8">类型若是 Copy：复制而非移动，a 与 b 都可用</text>
+  </g>
+
+  <text class="small" x="36" y="478">读图顺序：先确认当前是「唯一所有者 / 共享借用 / 独占借用 / 已移动」，再检查允许的操作。</text>
+</svg>

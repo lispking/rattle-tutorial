@@ -155,6 +155,13 @@ fn main() -> u8
 | `cast-result` | `*total as u8` 的结果仍等于 200（`u32` 到 `u8` 不溢出） |
 | `returns` | 最终 `result ≡ 200` |
 
+<figure class="diagram">
+  <img src="../images/lock-levels.svg" alt="锁层级图解：堆为层级 0，带层级 Mutex 等待层级为 level+1，join 需等待线程局部析构，counter 要求 2 小于 lock_limit；层级递减使等待图无环">
+  <figcaption>图 3-3：锁层级与 <code>this-call.lock_limit</code>。左边是等待层级的台阶，右边对比普通 Mutex 的可能死锁与带层级 total 证明的无环等待。</figcaption>
+</figure>
+
+读图时把「层级」理解成**等待顺序的数学刻度**：total 调用只允许等待低于 `this-call.lock_limit` 的资源；每次等待在层级上严格下降，因此不可能出现 A 等 B、B 等 A 的环。`counter` 的 `join` 之所以需要 `2 < lock_limit`，是因为 join 还要等待子线程及线程本地析构（它们可能再获取层级 0 的锁）。
+
 ## `Brand` 与幽灵模型
 
 难点不在并发原语，而在如何让契约区分「两个线程各自的贡献」：
