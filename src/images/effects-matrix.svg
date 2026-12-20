@@ -61,7 +61,7 @@
       <text class="yes" x="720" y="38" text-anchor="middle">✓</text>
       <text class="dash" x="916" y="38" text-anchor="middle">—</text>
       <rect x="-3" y="-3" width="1006" height="62" rx="14" fill="none" stroke="#60a5fa" stroke-width="3" opacity="0">
-        <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.5;0.56;0.88;0.93;0.98;1" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.5;0.56;0.8;0.86;0.98;1" dur="6s" repeatCount="indefinite"/>
       </rect>
     </g>
     <g transform="translate(0, 192)">
@@ -72,7 +72,7 @@
       <text class="dash" x="720" y="38" text-anchor="middle">—</text>
       <text class="yes" x="916" y="38" text-anchor="middle">✓</text>
       <rect x="-3" y="-3" width="1006" height="62" rx="14" fill="none" stroke="#c084fc" stroke-width="3" opacity="0">
-            <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.66;0.72;0.93;0.96;0.99;1" dur="6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.66;0.72;0.93;0.96;0.99;1" dur="6s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>

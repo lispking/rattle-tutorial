@@ -121,7 +121,7 @@
     <text class="mono" x="22" y="256" fill="#a7f3d0">#[derive(Copy, Clone)]</text>
 
     <rect x="-4" y="-4" width="334" height="284" rx="19" fill="none" stroke="#34d399" stroke-width="3" opacity="0">
-      <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.54;0.6;0.88;0.93;0.98;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.54;0.6;0.88;0.93;0.98;1" dur="6s" repeatCount="indefinite"/>
     </rect>
     <circle r="6" fill="#6ee7b7">
       <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M 108,74 H 176" keyPoints="0;0;1;1" keyTimes="0;0.58;0.74;1"/>
