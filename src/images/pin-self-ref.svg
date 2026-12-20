@@ -39,12 +39,11 @@
       <rect x="112" y="38" width="84" height="34" rx="8" fill="#1e293b" stroke="#fca5a5" stroke-opacity=".5"/>
       <text class="mono" x="154" y="60" text-anchor="middle">&amp;mut</text>
     </g>
-    <!-- dangling arrow light after move -->
-    <path d="M 258 190 C 300 220 250 250 210 236" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowR)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.3;0.85;1" dur="6s" repeatCount="indefinite"/>
-    </path>
-    <text class="no" x="290" y="246">指针悬空 ✗</text>
-    <text class="small" x="20" y="276">移动后地址改变，旧引用不再指向 copy 字段</text>
+    <!-- warning appears after the move -->
+    <text class="no" x="230" y="150" opacity="0">地址改变 ✗
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.35;0.85;1" dur="6s" repeatCount="indefinite"/>
+    </text>
+    <text class="small" x="20" y="276">移动后地址改变，自引用失效</text>
   </g>
 
   <!-- Right: pinned -->

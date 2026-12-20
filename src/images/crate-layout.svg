@@ -75,12 +75,23 @@
   <text class="small" x="640" y="320">编译器生成证明目标；</text>
   <text class="small" x="640" y="340">proofs 填满目标后由 AnTT 检查。</text>
 
-  <!-- animated dots -->
-  <circle r="5" fill="#c084fc"><animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 244,100 H 234"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite"/></circle>
-  <circle r="5" fill="#93c5fd"><animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" path="M 130,154 V 170"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite"/></circle>
-  <circle r="6" fill="#fde68a">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 348,280 V 320 H 560 V 214 H 620"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle r="5" fill="#bbf7d0"><animateMotion dur="4s" repeatCount="indefinite" path="M 800,143 H 836"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite"/></circle>
+  <!-- animated dots aligned to arrow coordinates -->
+  <g>
+    <circle cx="282" cy="196" r="5" fill="#c084fc">
+      <animate attributeName="cx" values="282;282;268;268" keyTimes="0;0.04;0.22;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.2;0.24;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="166" cy="250" r="5" fill="#93c5fd">
+      <animate attributeName="cy" values="250;250;266;266" keyTimes="0;0.3;0.46;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.31;0.44;0.48;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="506" cy="143" r="6" fill="#fde68a">
+      <animate attributeName="cx" values="506;506;620;620" keyTimes="0;0.52;0.82;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.51;0.53;0.8;0.84;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="800" cy="143" r="5" fill="#bbf7d0">
+      <animate attributeName="cx" values="800;800;836;836" keyTimes="0;0.87;0.98;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.86;0.88;0.96;0.99;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 </svg>

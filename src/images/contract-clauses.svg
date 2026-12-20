@@ -63,8 +63,6 @@
   <!-- arrows -->
   <path d="M 260 170 H 386" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
   <text class="small" x="324" y="156" text-anchor="middle" fill="#fde68a">必须证明</text>
-  <path d="M 704 330 H 786" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
-  <text class="small" x="746" y="316" text-anchor="middle" fill="#a7f3d0">返回保证</text>
   <path d="M 700 290 H 760 V 216 H 818" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrowG)"/>
 
   <text class="small" x="36" y="332">另：</text>
@@ -81,11 +79,7 @@
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
   </circle>
   <circle r="6" fill="#a7f3d0">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 704,330 H 786"/>
+    <animateMotion dur="4s" repeatCount="indefinite" path="M 700,290 H 760 V 216 H 818"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle r="4" fill="#fbbf24">
-    <animate attributeName="cy" values="234;286;234" dur="2.4s" repeatCount="indefinite"/>
-    <animate attributeName="cx" values="380;380;380" dur="2.4s" repeatCount="indefinite"/>
   </circle>
 </svg>

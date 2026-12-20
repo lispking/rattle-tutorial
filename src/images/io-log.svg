@@ -91,9 +91,8 @@
 
   <text class="small" x="36" y="434">逻辑不知道系统调用名；日志记录完整历史，由 specs 说明哪些调用是读/写。cat 的 Copying/Lags 等规格都建立在这份日志上。</text>
 
-  <!-- moving call token -->
-  <circle r="6" fill="#fbbf24">
-    <animateMotion dur="6s" repeatCount="indefinite" path="M 200,210 H 840"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="6s" repeatCount="indefinite"/>
-  </circle>
+  <!-- animated highlight on the always-io bar and timeline -->
+  <rect x="232" y="286" width="478" height="46" rx="11" fill="none" stroke="#34d399" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.65;0.85;0.93;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
 </svg>

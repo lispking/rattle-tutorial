@@ -76,11 +76,21 @@
 
   <text class="small" x="430" y="316">契约拿不到物理字段细节，只能通过数学值推理</text>
 
-  <!-- animations -->
-  <circle r="6" fill="#bfdbfe">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 356,230 H 426 L 650,220 H 726"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
-  </circle>
+  <!-- animations: short dots on the arrow gaps -->
+  <g fill="#bfdbfe">
+    <circle cx="356" cy="230" r="6">
+      <animate attributeName="cx" values="356;356;426;426" keyTimes="0;0.03;0.2;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.18;0.22;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="220" r="6">
+      <animate attributeName="cx" values="650;650;726;726" keyTimes="0;0.3;0.47;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.31;0.45;0.49;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="884" cy="238" r="5">
+      <animate attributeName="cy" values="238;238;268;268" keyTimes="0;0.55;0.68;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.56;0.66;0.7;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
   <circle r="6" fill="#86efac">
     <animateMotion dur="4s" repeatCount="indefinite" path="M 726,326 H 692 V 382 H 356 V 310"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>

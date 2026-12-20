@@ -119,7 +119,7 @@
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.5s" repeatCount="indefinite"/>
   </circle>
   <!-- animated deadlock pulse -->
-  <circle cx="160" cy="86" r="4" fill="#fca5a5" opacity="0">
+  <circle cx="540" cy="374" r="4" fill="#fca5a5" opacity="0">
     <animate attributeName="r" values="3;9;3" dur="2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
   </circle>

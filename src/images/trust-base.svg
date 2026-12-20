@@ -99,9 +99,27 @@
     <text class="small" x="432" y="20" text-anchor="middle" fill="#fde68a">构建缓存 / 脚本</text>
   </g>
 
-  <!-- animated trust-chain pulse -->
-  <circle r="6" fill="#a7f3d0" filter="url(#shadow)">
-    <animateMotion dur="4.5s" repeatCount="indefinite" calcMode="linear" path="M 490,140 V 490"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="4.5s" repeatCount="indefinite"/>
-  </circle>
+  <!-- animated pulses on the gaps between layers -->
+  <g fill="#a7f3d0">
+    <circle cx="490" cy="140" r="5">
+      <animate attributeName="cy" values="140;140;158;158" keyTimes="0;0.02;0.16;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.15;0.19;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="490" cy="210" r="5">
+      <animate attributeName="cy" values="210;210;228;228" keyTimes="0;0.22;0.36;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.21;0.23;0.35;0.39;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="490" cy="280" r="5">
+      <animate attributeName="cy" values="280;280;298;298" keyTimes="0;0.42;0.56;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.41;0.43;0.55;0.59;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="490" cy="350" r="5">
+      <animate attributeName="cy" values="350;350;368;368" keyTimes="0;0.62;0.76;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.61;0.63;0.75;0.79;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="490" cy="420" r="5">
+      <animate attributeName="cy" values="420;420;438;438" keyTimes="0;0.82;0.96;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.81;0.83;0.95;0.99;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc">
   <title id="title">效果与终止标记对照（动画高亮）</title>
   <desc id="desc">total 不 panic、终止、不做 IO；never_panics 只保证不 panic；unconfined 允许退出和任意 IO；partial 撤销 crate 默认 total。</desc>
   <defs>
@@ -15,7 +15,7 @@
       .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
     </style>
   </defs>
-  <rect width="1080" height="430" rx="18" fill="url(#bg)"/>
+  <rect width="1080" height="480" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">效果与终止标记：一张表看懂</text>
   <text class="sub" x="36" y="63">动画依次高亮四种标记；✓ 表示保证，✗ 表示不允许，— 表示未承诺</text>
 
@@ -72,13 +72,11 @@
       <text class="dash" x="720" y="38" text-anchor="middle">—</text>
       <text class="yes" x="916" y="38" text-anchor="middle">✓</text>
       <rect x="-3" y="-3" width="1006" height="62" rx="14" fill="none" stroke="#c084fc" stroke-width="3" opacity="0">
-        <animate attributeName="opacity" values="0;0;0;0;0;0;0" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0;0;0;0;0;0" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.66;0.72;0.93;0.96;0.99;1" dur="6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.66;0.72;0.93;0.96;0.99;1" dur="6s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>
 
-  <text class="small" x="40" y="360">用法提示：需要功能契约时把逻辑放进 total 函数；main 打印/退出用 unconfined；async fn 的 total 表示每次 poll 结束。</text>
-  <text class="small" x="40" y="386">total_if / panics_only_if 可以附加条件；#[partial] 仅取消 crate 级默认要求，不代表函数自动安全或正确。</text>
+  <text class="small" x="40" y="424">用法提示：需要功能契约时把逻辑放进 total 函数；main 打印/退出用 unconfined；async fn 的 total 表示每次 poll 结束。</text>
+  <text class="small" x="40" y="448">total_if / panics_only_if 可以附加条件；#[partial] 仅取消 crate 级默认要求，不代表函数自动安全或正确。</text>
 </svg>

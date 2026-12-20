@@ -57,13 +57,13 @@
   <text class="small" x="36" y="418">契约：root ensures { result ≡ specs.root a b c } ∧ HasNoNan</text>
   <text class="small" x="470" y="418">·　root_or_nan ensures { result ≡ specs.formula a b c }</text>
 
-  <!-- animations -->
+  <!-- animations: dots move in the free bands below each row of op boxes -->
   <circle r="6" fill="#fde68a">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 200,200 H 760"/>
+    <animateMotion dur="4s" repeatCount="indefinite" path="M 190,168 H 806"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" repeatCount="indefinite"/>
   </circle>
   <circle r="6" fill="#6ee7b7">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 200,350 H 760"/>
+    <animateMotion dur="4s" repeatCount="indefinite" path="M 190,328 H 806"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" repeatCount="indefinite"/>
   </circle>
 </svg>

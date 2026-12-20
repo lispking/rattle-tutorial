@@ -73,9 +73,11 @@
   <text class="small" x="300" y="368">pop 从 len-1 处 take()，len-1</text>
   <text class="small" x="36" y="400">契约视角：Slot&lt;T&gt; 被解释为 Option&lt;T&gt;；take/get 要求槽已满，由 packed 不变量保证。</text>
 
-  <!-- moving token -->
+  <!-- moving token: travel above the slots, then drop into slot 2 -->
   <g>
-    <animateTransform attributeName="transform" type="translate" values="62,182;62,182;552,182;552,182;62,182" keyTimes="0;0.16;0.5;0.85;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.25 .1 .25 1;0 0 1 1;0 0 1 1"/>
+    <animateTransform attributeName="transform" type="translate" calcMode="linear"
+      values="62,182;62,182;100,124;552,124;552,182;552,182;552,124;100,124;62,182;62,182"
+      keyTimes="0;0.14;0.26;0.42;0.52;0.84;0.88;0.94;0.98;1" dur="6s" repeatCount="indefinite"/>
     <rect width="96" height="44" rx="10" fill="#fbbf24" filter="url(#shadow)"/>
     <text class="mono" x="48" y="28" text-anchor="middle" fill="#111827" font-weight="700">v₃</text>
   </g>

@@ -77,16 +77,23 @@
 
   <text class="small" x="36" y="410">读图：先看 Owns 的 Value/decode（契约看到的数学值），再看 definition 三个字段分别说明 owned/lent/pinned 持有什么资源。</text>
 
-  <!-- animations -->
-  <circle r="6" fill="#fde68a">
-    <animateMotion dur="4s" repeatCount="indefinite" path="M 286,170 H 330 V 230 H 584 H 628"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="4s" repeatCount="indefinite"/>
+  <!-- animations: short dots on the gaps between boxes and assertions -->
+  <g fill="#fde68a">
+    <circle cx="286" cy="170" r="6">
+      <animate attributeName="cx" values="286;286;330;330" keyTimes="0;0.05;0.25;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.22;0.27;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="584" cy="230" r="6">
+      <animate attributeName="cx" values="584;584;628;628" keyTimes="0;0.32;0.52;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.31;0.33;0.5;0.54;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <circle cx="838" cy="230" r="5" fill="#93c5fd">
+    <animate attributeName="cy" values="230;230;276;276" keyTimes="0;0.58;0.8;1" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.57;0.59;0.78;0.82;1" dur="4s" repeatCount="indefinite"/>
   </circle>
-  <circle r="5" fill="#6ee7b7">
-    <animateMotion dur="3s" repeatCount="indefinite" path="M 73,90 V 100 M 220,90 V 100 M 353,90 V 100" />
-    <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="838" cy="252" r="5" fill="#93c5fd">
-    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
+  <!-- pulse on Owns fields -->
+  <rect x="356" y="228" width="206" height="34" rx="8" fill="none" stroke="#34d399" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.4;1" dur="4s" repeatCount="indefinite"/>
+  </rect>
 </svg>
