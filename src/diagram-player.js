@@ -17,7 +17,7 @@
     "verification-pipeline.svg": {
       motion: "ambient",
       steps: [
-        { text: "① 写契约：函数在 src/ 中用 requires / ensures 描述约定；契约里的数学定义来自 specs/。", focus: [[30, 112, 172, 142], [30, 286, 172, 44]] },
+        { text: "① 写契约：函数在 src/ 中用 requires / ensures 描述约定；契约里的数学定义来自 specs/。", focus: [[30, 112, 172, 142], [30, 286, 172, 52]] },
         { text: "② 前端把源码与契约翻译成 MIR，并把契约变成证明义务；前端本身被信任。", focus: [[242, 112, 168, 142]] },
         { text: "③ 编译器整理出证明目标 record：needs.max-needs 的每个字段就是一个待证事实。", focus: [[450, 112, 190, 142]] },
         { text: "④ 你在 proofs/ 中填证明项：用 record、known、elim、tactic 等证明每个字段。", focus: [[680, 112, 164, 142]] },
@@ -46,7 +46,7 @@
     "old-new-seen.svg": {
       motion: "timeline",
       steps: [
-        { text: "① 调用前：&mut 参数记录 x.old；& 参数用 x.now；需要历史值时用 Seen::of(&x) 保存快照。", focus: [[70, 120, 240, 92], [70, 312, 240, 72], [400, 312, 280, 72]], time: 0.3 },
+        { text: "① 调用前：&mut 参数记录 x.old；& 参数用 x.now；需要历史值时用 Seen::of(&x) 保存快照。", focus: [[70, 120, 240, 92], [70, 312, 280, 72], [400, 312, 280, 72]], time: 0.3 },
         { text: "② 函数体修改 *x：每一步都要对照 x.old 说明最终 x.new 的关系，不能丢失旧值信息。", focus: [[400, 120, 280, 92]], time: 2.9 },
         { text: "③ 借用结束：调用者收到 x.new 的保证；返回引用时还要写清 result.old / result.new。", focus: [[770, 120, 250, 92], [754, 340, 260, 22]], time: 5.4 }
       ]
@@ -74,7 +74,7 @@
         { text: "① 调用者在调用前必须证明 requires：它把调用后的环境约束交给函数使用。", focus: [[36, 150, 220, 130], [406, 136, 278, 60]] },
         { text: "② 函数体在契约约束下运行：运算、下标、调用、循环都会产生证明目标。", focus: [[406, 208, 278, 74]] },
         { text: "③ 返回时调用者获得 ensures：result、x.new 等事实可用于后续证明。", focus: [[406, 294, 278, 76], [820, 150, 220, 130]] },
-        { text: "④ 附加子句补充说明：total_if / panics_only_if 管终止与 panic，canceled 管异步取消，io 管系统调用日志。", focus: [[30, 318, 372, 70]] }
+        { text: "④ 附加子句补充说明：total_if / panics_only_if 管终止与 panic，canceled 管异步取消，io 管系统调用日志。", focus: [[28, 396, 860, 50]] }
       ]
     },
     "effects-matrix.svg": {
@@ -106,11 +106,11 @@
     "async-poll-cancel.svg": {
       motion: "ambient",
       steps: [
-        { text: "① 创建 future：局部 next = 10；future 通过 &pin mut 固定地址，跨 await 保存自引用。", focus: [[28, 100, 150, 96], [28, 292, 250, 42]] },
+        { text: "① 创建 future：局部 next = 10；future 通过 &pin mut 固定地址，跨 await 保存自引用。", focus: [[28, 100, 150, 96], [28, 292, 250, 48]] },
         { text: "② poll #1：第一次 Pause 返回 Pending；此时若丢弃 future，走 canceled 路径。", focus: [[222, 100, 172, 96]] },
         { text: "③ poll #2：Pause 就绪，第一次 take_ticket 完成；进入第二个 Pause 时再次 Pending。", focus: [[438, 100, 204, 96]] },
         { text: "④ poll #3：第二个 Pause 就绪，写回 next = 12 并返回 Some(21)——两张票都取走。", focus: [[686, 100, 352, 96]] },
-        { text: "⑤ 在 Pending 处丢弃：Drop future 触发 canceled，*next 未写回，保持 10（全有或全无）。", focus: [[300, 280, 520, 108], [28, 348, 250, 42]] }
+        { text: "⑤ 在 Pending 处丢弃：Drop future 触发 canceled，*next 未写回，保持 10（全有或全无）。", focus: [[300, 280, 520, 108], [28, 348, 250, 48]] }
       ]
     },
     "loop-invariant-cycle.svg": {
@@ -148,9 +148,9 @@
       motion: "ambient",
       steps: [
         { text: "① 普通 f64：每个运算符都产生“结果 ≠ NaN”的证明义务，不能出现 UB；运行时不做检查。", focus: [[36, 96, 1008, 140]] },
-        { text: "② 需要前提：用范围条件保证不溢出、用非零条件保证除数非零；否则会得到 ∞ − ∞ = NaN。", focus: [[56, 142, 132, 34], [36, 96, 1008, 140]] },
+        { text: "② 需要前提：用范围条件保证不溢出、用非零条件保证除数非零；否则会得到 ∞ − ∞ = NaN。", focus: [[56, 142, 156, 34], [36, 96, 1008, 140]] },
         { text: "③ MaybeNan<f64>：允许 NaN，没有非 NaN 义务；运算直接按规范化数学值定义。", focus: [[36, 254, 1008, 140]] },
-        { text: "④ 两种契约：root 证 specs.root 且 HasNoNan；root_or_nan 证 specs.formula，无前置条件。", focus: [[30, 402, 760, 26]] }
+        { text: "④ 两种契约：root 证 specs.root 且 HasNoNan；root_or_nan 证 specs.formula，无前置条件。", focus: [[30, 402, 960, 26]] }
       ]
     },
     "io-log.svg": {
@@ -160,7 +160,7 @@
         { text: "② 发起系统调用：每次 read/write 追加到日志；函数无法伪造调用名，逻辑记录完整历史。", focus: [[226, 166, 496, 88]], time: 2.8 },
         { text: "③ always io：每次系统调用之后都必须保持；它是循环/多次调用证明中的不变式。", focus: [[232, 286, 478, 46]], time: 4.4 },
         { text: "④ 返回：io.new 是追加后的日志，ensures io 描述返回时的日志关系。", focus: [[842, 172, 158, 76], [370, 362, 300, 46]], time: 5.6 },
-        { text: "⑤ File claim / Logged：文件拥有的调用属于它的 claim；用 Logged 接口读写时，证据来自对应的日志。", focus: [[690, 362, 310, 46]], time: 5.6 }
+        { text: "⑤ File claim / Logged：文件拥有的调用属于它的 claim；用 Logged 接口读写时，证据来自对应的日志。", focus: [[690, 362, 310, 54]], time: 5.6 }
       ]
     },
     "owns-memory.svg": {
@@ -567,6 +567,11 @@
     controls.append(transport, dotsWrap);
     panel.append(captions, controls);
     figure.insertBefore(panel, figure.querySelector("figcaption") || null);
+    const panHint = document.createElement("div");
+    panHint.className = "diagram-pan-hint";
+    panHint.setAttribute("aria-hidden", "true");
+    panHint.textContent = "← 左右滑动查看完整图解 →";
+    figure.insertBefore(panHint, panel);
 
     const hint = document.createElement("p");
     hint.className = "diagram-sr-only";

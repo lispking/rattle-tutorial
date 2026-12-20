@@ -35,20 +35,20 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .ok { font: 700 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
-      .no { font: 700 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 15.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .ok { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
+      .no { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
     </style>
   </defs>
 
   <rect width="1080" height="480" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">异步轮询与取消（take_two，动画）</text>
-  <text class="sub" x="36" y="63">绿点：完成路径　·　红点：在 Pending 处丢弃时的取消路径</text>
+  <text class="sub" x="36" y="66">绿点：完成路径　·　红点：在 Pending 处丢弃时的取消路径</text>
 
   <!-- start -->
   <g transform="translate(28, 100)" filter="url(#shadow)">
@@ -99,14 +99,14 @@
 
   <!-- pin + rules chips -->
   <g transform="translate(28, 292)">
-    <rect width="250" height="42" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-opacity=".45"/>
-    <text class="t" x="14" y="19" fill="#93c5fd">&amp;pin mut：地址固定</text>
-    <text class="small" x="14" y="35">自引用跨 await 不移动</text>
+    <rect width="250" height="48" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-opacity=".45"/>
+    <text class="t" x="14" y="18" fill="#93c5fd">&amp;pin mut：地址固定</text>
+    <text class="small" x="14" y="38">自引用跨 await 不移动</text>
   </g>
   <g transform="translate(28, 348)">
-    <rect width="250" height="42" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".45"/>
-    <text class="t" x="14" y="19" fill="#fde68a">Pending 可取消</text>
-    <text class="small" x="14" y="35">Ready 后不能再 poll</text>
+    <rect width="250" height="48" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".45"/>
+    <text class="t" x="14" y="18" fill="#fde68a">Pending 可取消</text>
+    <text class="small" x="14" y="38">Ready 后不能再 poll</text>
   </g>
 
   <!-- bottom summary -->

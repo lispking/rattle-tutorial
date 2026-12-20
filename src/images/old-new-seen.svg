@@ -8,17 +8,17 @@
     <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e" stop-opacity=".62"/><stop offset="100%" stop-color="#fbbf24" stop-opacity=".3"/></linearGradient>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/></filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 15.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
     </style>
   </defs>
   <rect width="1080" height="420" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">引用在契约中的名字：old / new / now 与 Seen</text>
-  <text class="sub" x="36" y="63">时间轴从左到右：借用开始 → 函数体修改 → 借用结束</text>
+  <text class="sub" x="36" y="66">时间轴从左到右：借用开始 → 函数体修改 → 借用结束</text>
 
   <!-- timeline line -->
   <line x1="80" y1="270" x2="1000" y2="270" stroke="#475569" stroke-width="3"/>
@@ -52,10 +52,10 @@
 
   <!-- Seen snapshot -->
   <g transform="translate(70, 312)" filter="url(#shadow)">
-    <rect width="240" height="72" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".5"/>
-    <text class="h" x="14" y="24" font-size="13">Seen&lt;T&gt; 快照</text>
-    <text class="mono" x="14" y="48" fill="#fde68a">let before = Seen::of(&amp;x);</text>
-    <text class="small" x="14" y="64">before.1 保存旧值</text>
+    <rect width="280" height="72" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".5"/>
+    <text class="h" x="14" y="21" font-size="13">Seen&lt;T&gt; 快照</text>
+    <text class="mono" x="14" y="42" fill="#fde68a">let before = Seen::of(&amp;x);</text>
+    <text class="small" x="14" y="62">before.1 保存旧值</text>
   </g>
   <path d="M 180 212 V 218" stroke="#fbbf24" stroke-width="1.4"/>
   <path d="M 180 216 V 270" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 4"/>
@@ -64,9 +64,9 @@
   <!-- shared ref note -->
   <g transform="translate(400, 312)" filter="url(#shadow)">
     <rect width="280" height="72" rx="12" fill="#0f172a" stroke="#60a5fa" stroke-opacity=".5"/>
-    <text class="h" x="14" y="24" font-size="13">只读引用 &amp;T</text>
-    <text class="mono" x="14" y="48" fill="#93c5fd">x.now</text>
-    <text class="small" x="14" y="64">始终表示当前指向的值</text>
+    <text class="h" x="14" y="21" font-size="13">只读引用 &amp;T</text>
+    <text class="mono" x="14" y="42" fill="#93c5fd">x.now</text>
+    <text class="small" x="14" y="62">始终表示当前指向的值</text>
   </g>
 
   <!-- animated time slider -->

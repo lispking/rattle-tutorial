@@ -32,21 +32,21 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 16px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .big { font: 800 19px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .edgelen { font: 700 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #cbd5e1; }
-      .warn { font: 700 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fde68a; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 18px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 16px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 15.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .big { font: 800 21.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .edgelen { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #cbd5e1; }
+      .warn { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fde68a; }
     </style>
   </defs>
 
   <rect width="1080" height="660" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">循环证明：不变量保持 + 度量递减</text>
-  <text class="sub" x="36" y="63">绿点沿 ①→②→③→④ 循环；② 条件为假时走 ⑤；每轮度量严格减少</text>
+  <text class="sub" x="36" y="66">绿点沿 ①→②→③→④ 循环；② 条件为假时走 ⑤；每轮度量严格减少</text>
 
   <!-- center I -->
   <g transform="translate(390, 212)" filter="url(#shadow)">
@@ -85,8 +85,8 @@
     <rect width="270" height="108" rx="13" fill="url(#green)" stroke="#34d399" stroke-opacity=".6"/>
     <text class="h" x="18" y="28">④ 保持 preserved</text>
     <text class="t" x="18" y="52">证明下一轮 I 仍成立</text>
-    <text class="small" x="18" y="78">证明的主体步骤</text>
-    <text class="small" x="18" y="96">now → 下一轮 now′</text>
+    <text class="small" x="18" y="76">证明的主体步骤</text>
+    <text class="small" x="18" y="98">now → 下一轮 now′</text>
   </g>
 
   <!-- 5 Exit -->

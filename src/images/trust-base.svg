@@ -25,18 +25,18 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .tag { font: 700 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fef3c7; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .tag { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fef3c7; }
     </style>
   </defs>
 
   <rect width="1080" height="560" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">可信计算基：验证结论相信了什么</text>
-  <text class="sub" x="36" y="63">绿色 = 已证明链条　·　琥珀色 = 仍需信任 / 假设</text>
+  <text class="sub" x="36" y="66">绿色 = 已证明链条　·　琥珀色 = 仍需信任 / 假设</text>
 
   <!-- legend -->
   <rect x="800" y="24" width="13" height="13" rx="3" fill="#34d399"/>
@@ -45,47 +45,47 @@
   <!-- Rows -->
   <g transform="translate(180, 88)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">源码 + 契约 + proofs</text>
-    <text class="t" x="20" y="41">你的输入：src / specs / proofs</text>
+    <text class="h" x="20" y="20">源码 + 契约 + proofs</text>
+    <text class="t" x="20" y="42">你的输入：src / specs / proofs</text>
   </g>
   <path d="M 490 140 V 154" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
 
   <g transform="translate(180, 158)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">前端（解析 / 宏 / 类型检查 / MIR）</text>
-    <text class="t" x="20" y="41">翻译正确性被信任</text>
+    <text class="h" x="20" y="20">前端（解析 / 宏 / 类型检查 / MIR）</text>
+    <text class="t" x="20" y="42">翻译正确性被信任</text>
   </g>
   <text class="tag" x="818" y="189">TCB ① 可信</text>
   <path d="M 490 210 V 224" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
 
   <g transform="translate(180, 228)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">程序逻辑 + 证明生成 + 后端证明</text>
-    <text class="t" x="20" y="41">契约 → MIR 命题 → 目标机器模型</text>
+    <text class="h" x="20" y="20">程序逻辑 + 证明生成 + 后端证明</text>
+    <text class="t" x="20" y="42">契约 → MIR 命题 → 目标机器模型</text>
   </g>
   <text class="tag" x="818" y="259" fill="#a7f3d0">已证明</text>
   <path d="M 490 280 V 294" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
 
   <g transform="translate(180, 298)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">AnTT 检查器 + 自举链</text>
-    <text class="t" x="20" y="41">Rust 实现与初始编译器未验证</text>
+    <text class="h" x="20" y="20">AnTT 检查器 + 自举链</text>
+    <text class="t" x="20" y="42">Rust 实现与初始编译器未验证</text>
   </g>
   <text class="tag" x="818" y="329">TCB ② 实现</text>
   <path d="M 490 350 V 364" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
 
   <g transform="translate(180, 368)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">x86-64 + Linux 形式化模型</text>
-    <text class="t" x="20" y="41">指令语义 / 内存模型 / 系统调用</text>
+    <text class="h" x="20" y="20">x86-64 + Linux 形式化模型</text>
+    <text class="t" x="20" y="42">指令语义 / 内存模型 / 系统调用</text>
   </g>
   <text class="tag" x="818" y="399" fill="#a7f3d0">证明终点</text>
   <path d="M 490 420 V 434" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
 
   <g transform="translate(180, 438)" filter="url(#shadow)">
     <rect width="620" height="52" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
-    <text class="h" x="20" y="22">真实 CPU / 内核 / 运行环境</text>
-    <text class="t" x="20" y="41">模型对应经测试而非证明</text>
+    <text class="h" x="20" y="20">真实 CPU / 内核 / 运行环境</text>
+    <text class="t" x="20" y="42">模型对应经测试而非证明</text>
   </g>
   <text class="tag" x="818" y="469">TCB ③ 现实假设</text>
 

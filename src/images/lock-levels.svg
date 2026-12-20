@@ -35,42 +35,42 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 14.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .num { font: 800 24px "JetBrains Mono", Menlo, Consolas, monospace; fill: #f8fafc; }
-      .ok { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
-      .no { font: 700 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .num { font: 800 26px "JetBrains Mono", Menlo, Consolas, monospace; fill: #f8fafc; }
+      .ok { font: 700 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #86efac; }
+      .no { font: 700 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fca5a5; }
     </style>
   </defs>
 
   <rect width="1080" height="500" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">锁层级：等待只能向更低层级</text>
-  <text class="sub" x="36" y="63">total 调用等待的资源层级必须严格小于 this-call.lock_limit</text>
+  <text class="sub" x="36" y="66">total 调用等待的资源层级必须严格小于 this-call.lock_limit</text>
 
   <!-- staircase -->
   <g filter="url(#shadow)">
     <rect x="50" y="360" width="250" height="58" rx="11" fill="url(#blue)" stroke="#60a5fa" stroke-opacity=".55"/>
     <text class="num" x="72" y="397">0</text>
-    <text class="h" x="116" y="384">堆分配</text>
-    <text class="small" x="116" y="402">层级 0 · 不持锁等待</text>
+    <text class="h" x="116" y="382">堆分配</text>
+    <text class="small" x="116" y="404">层级 0 · 不持锁等待</text>
 
     <rect x="50" y="282" width="250" height="58" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
     <text class="num" x="72" y="319">1</text>
-    <text class="h" x="116" y="306">Mutex(level 0)</text>
-    <text class="small" x="116" y="324">等待层级 = level + 1</text>
+    <text class="h" x="116" y="304">Mutex(level 0)</text>
+    <text class="small" x="116" y="326">等待层级 = level + 1</text>
 
     <rect x="50" y="204" width="250" height="58" rx="11" fill="url(#amber)" stroke="#fbbf24" stroke-opacity=".55"/>
     <text class="num" x="72" y="241">2</text>
-    <text class="h" x="116" y="228">join / 线程析构</text>
-    <text class="small" x="116" y="246">线程本地析构可再取锁</text>
+    <text class="h" x="116" y="226">join / 线程析构</text>
+    <text class="small" x="116" y="248">线程本地析构可再取锁</text>
 
     <rect x="50" y="126" width="250" height="58" rx="11" fill="url(#green)" stroke="#34d399" stroke-opacity=".55"/>
     <text class="num" x="72" y="163">3</text>
-    <text class="h" x="116" y="150">lock_limit &gt; 2</text>
-    <text class="small" x="116" y="168">调用者允许等待到这一层</text>
+    <text class="h" x="116" y="148">lock_limit &gt; 2</text>
+    <text class="small" x="116" y="170">调用者允许等待到这一层</text>
   </g>
 
   <!-- waiting direction arrow -->
@@ -82,12 +82,12 @@
     <rect width="660" height="152" rx="14" fill="url(#green)" stroke="#34d399" stroke-opacity=".5"/>
     <text class="h" x="20" y="28">带层级：等待链严格递减 → 无环</text>
     <rect x="28" y="58" width="140" height="46" rx="10" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".55"/>
-    <text class="t" x="98" y="78" text-anchor="middle">线程 A 持锁 L₁</text>
-    <text class="small" x="98" y="95" text-anchor="middle">等待 L₂（更低）</text>
+    <text class="t" x="98" y="76" text-anchor="middle">线程 A 持锁 L₁</text>
+    <text class="small" x="98" y="97" text-anchor="middle">等待 L₂（更低）</text>
     <path d="M 174 81 H 246" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowG)"/>
     <rect x="254" y="58" width="140" height="46" rx="10" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".55"/>
-    <text class="t" x="324" y="78" text-anchor="middle">线程 B 持锁 L₂</text>
-    <text class="small" x="324" y="95" text-anchor="middle">不能再等待 L₁</text>
+    <text class="t" x="324" y="76" text-anchor="middle">线程 B 持锁 L₂</text>
+    <text class="small" x="324" y="97" text-anchor="middle">不能再等待 L₁</text>
     <text class="ok" x="420" y="80">✓ 不会成环</text>
     <text class="small" x="28" y="134">层级递减保证等待图无循环；total 函数可证明终止</text>
   </g>

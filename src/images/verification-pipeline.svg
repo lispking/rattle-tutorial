@@ -32,19 +32,19 @@
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/>
     </filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .small { font: 11px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .num { font: 800 14px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 15.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .num { font: 800 16.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
     </style>
   </defs>
 
   <rect width="1080" height="420" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">契约验证流水线</text>
-  <text class="sub" x="36" y="63">写契约 → 生成目标 → 填证明 → AnTT 检查 → verdict 或错误反馈</text>
+  <text class="sub" x="36" y="66">写契约 → 生成目标 → 填证明 → AnTT 检查 → verdict 或错误反馈</text>
 
   <!-- Node 1 -->
   <g transform="translate(30, 112)" filter="url(#shadow)">
@@ -103,9 +103,9 @@
 
   <!-- specs chip -->
   <g transform="translate(30, 286)" filter="url(#shadow)">
-    <rect width="172" height="44" rx="11" fill="#172554" stroke="#60a5fa" stroke-opacity=".45"/>
+    <rect width="172" height="52" rx="11" fill="#172554" stroke="#60a5fa" stroke-opacity=".45"/>
     <text class="h" x="14" y="20" font-size="13">specs/ 数学词汇</text>
-    <text class="small" x="14" y="36">larger x y = ...</text>
+    <text class="small" x="14" y="43">larger x y = ...</text>
   </g>
   <path d="M 116 284 V 256" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
 

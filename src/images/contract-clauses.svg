@@ -11,18 +11,18 @@
     <marker id="arrowG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity=".5"/></filter>
     <style>
-      .title { font: 800 21px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .sub { font: 13px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .h { font: 700 15px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
-      .t { font: 12px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
-      .mono { font: 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
-      .small { font: 11.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
-      .badge { font: 700 12px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
+      .title { font: 800 24.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .sub { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .h { font: 700 17px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #f8fafc; }
+      .t { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #dbeafe; }
+      .mono { font: 15.5px "JetBrains Mono", Menlo, Consolas, monospace; fill: #bfdbfe; }
+      .small { font: 15.5px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #94a3b8; }
+      .badge { font: 700 15px "JetBrains Mono", Menlo, Consolas, monospace; fill: #0f172a; }
     </style>
   </defs>
   <rect width="1080" height="460" rx="18" fill="url(#bg)"/>
   <text class="title" x="36" y="40">契约子句：调用者 ↔ 函数</text>
-  <text class="sub" x="36" y="63">调用前证明 requires；函数返回时获得 ensures；函数体内部负责证明目标。</text>
+  <text class="sub" x="36" y="66">调用前证明 requires；函数返回时获得 ensures；函数体内部负责证明目标。</text>
 
   <!-- Caller -->
   <g transform="translate(36, 150)" filter="url(#shadow)">
@@ -65,13 +65,13 @@
   <text class="small" x="324" y="156" text-anchor="middle" fill="#fde68a">必须证明</text>
   <path d="M 700 290 H 760 V 216 H 818" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrowG)"/>
 
-  <text class="small" x="36" y="332">另：</text>
-  <text class="mono" x="70" y="332" fill="#fde68a">total_if / panics_only_if</text>
-  <text class="small" x="236" y="332">说明额外终止与 panic 条件</text>
-  <text class="mono" x="36" y="356" fill="#fde68a">canceled</text>
-  <text class="small" x="104" y="356">说明 async 被丢弃时的保证</text>
-  <text class="mono" x="36" y="380" fill="#fde68a">io</text>
-  <text class="small" x="64" y="380">说明系统调用历史要求/结果</text>
+  <text class="small" x="36" y="414">另：</text>
+  <text class="mono" x="70" y="414" fill="#fde68a">total_if / panics_only_if</text>
+  <text class="small" x="70" y="438">说明额外终止与 panic 条件</text>
+  <text class="mono" x="340" y="414" fill="#fde68a">canceled</text>
+  <text class="small" x="340" y="438">说明 async 被丢弃时的保证</text>
+  <text class="mono" x="650" y="414" fill="#fde68a">io</text>
+  <text class="small" x="650" y="438">说明系统调用历史要求/结果</text>
 
   <!-- animation -->
   <circle r="6" fill="#fde68a">
